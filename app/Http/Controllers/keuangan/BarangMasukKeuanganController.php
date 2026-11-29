@@ -253,17 +253,16 @@ class BarangMasukKeuanganController extends Controller
     {
         $user = Auth::user();
         $karyawan = Karyawan::where('id', $user->id_karyawan)->first();
-        $bapb = BarangMasuk::where('id', $id)->first();
+        $bapb = BarangMasuk::with('BarangMasukDetail')->where('id', $id)->first();
+        $total_harga = BarangMasukDetail::where('id_barang_masuk', $bapb->id)
+            ->sum('harga');
         $proyek = Proyek::where('id', $user->id_proyek)->first();
-        $pdf = Pdf::loadView('keuangan.barang_masuk_keuangan.cetak_pdf', [
+        return view('keuangan/barang_masuk_keuangan/cetak_pdf', [
             'user' => $user,
             'karyawan' => $karyawan,
             'bapb' => $bapb,
             'proyek' => $proyek,
+            'total_harga' => $total_harga,
         ]);
-
-        $pdf->setPaper('A4', 'landscape');
-
-        return $pdf->stream('laporan_barang_masuk.pdf');
     }
 }

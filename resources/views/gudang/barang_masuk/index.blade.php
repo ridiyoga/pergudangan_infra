@@ -90,6 +90,7 @@
                                     <th>NAMA PENGADAAN</th>
                                     <th>TTD PENGADAAN</th>
                                     <th>DIBUAT</th>
+                                    <th>AKSI</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -112,6 +113,7 @@
                                     <th>KOMERSIAL</th>
                                     <th>TTD KOMERSIAL</th>
                                     <th>DSISETUJUI PADA</th>
+                                    <th>AKSI</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -181,6 +183,7 @@
                                         <th>KEUANGAN</th>
                                         <th>TTD KEUANGAN</th>
                                         <th>DSISETUJUI PADA</th>
+                                        <th>AKSI</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -506,6 +509,12 @@
                     data: "created_at",
                     name: "created_at"
                 },
+                {
+                    data: "aksi",
+                    name: "aksi",
+                    orderable: false,
+                    searchable: false
+                },
             ],
             order: [
                 [1, 'asc']
@@ -520,7 +529,8 @@
             serverSide: true,
 
             ajax: {
-                url: "{{ url('/komersial/barang_masuk_komersial_dt2/') }}" + '/' + "{{ $menu_id }}",
+                url: "{{ url('/gudang/barang_masuk_dt3/') }}" + '/' +
+                    "{{ $menu_id }}",
                 type: "GET"
             },
             columns: [{
@@ -567,6 +577,12 @@
                 {
                     data: "waktu_atasan3",
                     name: "waktu_atasan3"
+                },
+                {
+                    data: "aksi",
+                    name: "aksi",
+                    orderable: false,
+                    searchable: false
                 },
             ],
             order: [
@@ -625,7 +641,7 @@
             serverSide: true,
 
             ajax: {
-                url: "{{ url('/gudang/barang_masuk_dt3/') }}" + '/' + "{{ $menu_id }}",
+                url: "{{ url('/gudang/barang_masuk_dt4/') }}" + '/' + "{{ $menu_id }}",
                 data: function(d) {
                     d.start_date = $('#start_date').val();
                     d.end_date = $('#end_date').val();
@@ -676,6 +692,12 @@
                     data: "waktu_atasan4",
                     name: "waktu_atasan4"
                 },
+                {
+                    data: "aksi",
+                    name: "aksi",
+                    orderable: false,
+                    searchable: false
+                },
             ],
             order: [
                 [1, 'asc']
@@ -714,7 +736,8 @@
                     }).then(() => {
                         table.ajax.reload(() => {
                             window.location.href =
-                                "{{ url('/gudang/barang_masuk_detail') }}/" + data
+                                "{{ url('/gudang/barang_masuk_detail') }}/" +
+                                data
                                 .id_bapb +
                                 "/{{ $menu_id }}";
                         });

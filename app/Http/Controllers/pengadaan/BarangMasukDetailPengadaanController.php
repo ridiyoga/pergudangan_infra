@@ -86,6 +86,8 @@ class BarangMasukDetailPengadaanController extends Controller
                                 data-satuan="' . $row->satuan . '"
                                 data-harga="' . $row->harga . '"
                                 data-keterangan ="' . $row->keterangan  . '"
+                                data-kode_sumber_daya ="' . $row->kode_sumber_daya  . '"
+                                data-harga ="' . $row->harga  . '"
                                 data-foto="' . $row->foto_surat_jalan . '">
                                  <i class="bi bi-pencil"></i></button>';
                     return $action;
@@ -107,6 +109,11 @@ class BarangMasukDetailPengadaanController extends Controller
 
                 return $action;
             })
+            ->addColumn('harga_satuan', function ($row) use ($id) {
+
+                $harga_satuan = 'Rp ' . number_format($row->harga_satuan, 0, ',', '.');
+                return $harga_satuan;
+            })
             ->addColumn('harga', function ($row) use ($id) {
 
                 $harga = 'Rp ' . number_format($row->harga, 0, ',', '.');
@@ -114,6 +121,8 @@ class BarangMasukDetailPengadaanController extends Controller
             })
             ->rawColumns([
                 'aksi',
+                'harga_satuan',
+                'harga',
                 'tanggal_masuk',
                 'foto_surat_jalan',
             ])
@@ -230,11 +239,15 @@ class BarangMasukDetailPengadaanController extends Controller
                 'menu_id' => 'required',
                 'id_barang_masuk_detail' => 'required|exists:barang_masuk_detail,id',
                 'harga' => 'required',
+                'harga_satuan' => 'required',
+                'kode_sumber_daya' => 'required',
             ];
 
             $messages = [
                 'menu_id.required' => 'Menu wajib diisi',
                 'harga.required' => 'Harga wajib diisi',
+                'harga_satuan.required' => 'Harga satuan wajib diisi',
+                'kode_sumber_daya.required' => 'Kode sumber daya wajib diisi',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -256,9 +269,13 @@ class BarangMasukDetailPengadaanController extends Controller
             if ($request->hasFile('foto')) {
                 $photoPath = $request->file('foto')->store('foto_surat_jalan', 'public');
             }
+            $harga_satuan = (int) str_replace('.', '', $request->harga_satuan);
+            // dd($harga_satuan);
             $harga = (int) str_replace('.', '', $request->harga);
             $detail->update([
+                'harga_satuan' => $harga_satuan,
                 'harga' => $harga,
+                'kode_sumber_daya' => $request->kode_sumber_daya,
                 'updated_at' => now(),
             ]);
             Log::create([

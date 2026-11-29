@@ -83,6 +83,10 @@ class BarangMasukDetailKeuanganController extends Controller
 
                 return $action;
             })
+            ->addColumn('harga_satuan', function ($row) use ($id) {
+                $harga_satuan = 'Rp ' . number_format($row->harga_satuan, 0, ',', '.');
+                return $harga_satuan;
+            })
             ->addColumn('harga', function ($row) use ($id) {
 
                 $harga = 'Rp ' . number_format($row->harga, 0, ',', '.');
@@ -91,6 +95,7 @@ class BarangMasukDetailKeuanganController extends Controller
             ->rawColumns([
                 'tanggal_masuk',
                 'foto_surat_jalan',
+                'harga_satuan',
             ])
             ->with('total_harga', 'Rp ' . number_format($total_harga, 0, ',', '.'))
             ->make(true);

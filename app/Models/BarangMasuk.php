@@ -67,4 +67,8 @@ class BarangMasuk extends Model
         'created_at',
         'updated_at',
     ];
+    public function BarangMasukDetail(): HasMany
+    {
+        return $this->hasMany(BarangMasukDetail::class, 'id_barang_masuk', 'id');
+    }
 }

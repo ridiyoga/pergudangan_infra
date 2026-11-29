@@ -107,6 +107,10 @@ class BarangMasukDetailKomersialController extends Controller
 
                 return $action;
             })
+            ->addColumn('harga_satuan', function ($row) use ($id) {
+                $harga_satuan = 'Rp ' . number_format($row->harga_satuan, 0, ',', '.');
+                return $harga_satuan;
+            })
             ->addColumn('harga', function ($row) use ($id) {
 
                 $harga = 'Rp ' . number_format($row->harga, 0, ',', '.');
@@ -116,6 +120,7 @@ class BarangMasukDetailKomersialController extends Controller
                 'aksi',
                 'tanggal_masuk',
                 'foto_surat_jalan',
+                'harga_satuan',
             ])
             ->with('total_harga', 'Rp ' . number_format($total_harga, 0, ',', '.'))
             ->make(true);
@@ -155,8 +160,8 @@ class BarangMasukDetailKomersialController extends Controller
             // dd($karyawan);
             $bapb = BarangMasuk::where('id', $request->id_bapb)->first();
 
-            if ($bapb->ttd_atasan2) {
-                $oldSignaturePath = 'signatures/' . basename($bapb->ttd_atasan2);
+            if ($bapb->ttd_atasan3) {
+                $oldSignaturePath = 'signatures/' . basename($bapb->ttd_atasan3);
                 if (Storage::disk('public')->exists($oldSignaturePath)) {
                     Storage::disk('public')->delete($oldSignaturePath);
                 }
@@ -189,14 +194,14 @@ class BarangMasukDetailKomersialController extends Controller
                 'id_atasan3' => $karyawan->id,
                 'nama_atasan3' => $karyawan->nama_karyawan,
                 'ttd_atasan3' => $fileName,
-                'status_atasan2' => 3,
+                'status_atasan3' => 1,
 
                 'status' => 3,
-                'waktu_atasan2' => now(),
+                'waktu_atasan3' => now(),
                 'updated_at' => now(),
             ]);
             BarangMasukDetail::where('id_barang_masuk', $request->id_bapb)->update([
-                'status' => 2
+                'status' => 3
             ]);
             Log::create([
                 'id' => Uuid::uuid4(),

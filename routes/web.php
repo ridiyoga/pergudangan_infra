@@ -112,6 +112,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/gudang/barang_masuk_dt3/{id}', [BarangMasukController::class, 'barang_masuk_dt3'])->name('barang_masuk_dt3');
     Route::get('/gudang/barang_masuk_dt4/{id}', [BarangMasukController::class, 'barang_masuk_dt4'])->name('barang_masuk_dt4');
     Route::post('/gudang/barang_masuk_update', [BarangMasukController::class, 'update'])->name('barang_masuk_update');
+    Route::get('/gudang/gudang_cetak_pdf/{id}', [BarangMasukController::class, 'gudang_cetak_pdf'])->name('gudang_cetak_pdf');
 
     // Barang Masuk Detail
     Route::get('/gudang/barang_masuk_detail/get_barang/{id_kategori}', [BarangMasukDetailController::class, 'get_barang'])->name('get_barang');

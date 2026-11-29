@@ -42,12 +42,14 @@
                     <tr>
                         <th>NO.</th>
                         <th>NAMA BARANG</th>
+                        <th>KODE SUMBER DAYA</th>
                         <th>NO. BAPB</th>
                         <th>TANGGAL MASUK</th>
                         <th>NO. SURAT JALAN</th>
+                        <th>HARGA SATUAN</th>
                         <th>JUMLAH BARANG</th>
                         <th>SATUAN</th>
-                        <th>HARGA</th>
+                        <th>TOTAL</th>
                         <th>SUPPLIER</th>
                         <th>KETERANGAN</th>
                         <th>PENGINPUT</th>
@@ -58,9 +60,9 @@
                 <tbody></tbody>
                 <tfoot>
                     <tr>
-                        <th colspan="7" class="text-end">TOTAL HARGA:</th>
+                        <th colspan="9" class="text-end">TOTAL HARGA:</th>
                         <th id="total_harga" class="text-nowrap">Rp 0</th>
-                        <th colspan="5"></th>
+                        <th colspan="7"></th>
                     </tr>
                 </tfoot>
             </table>
@@ -88,6 +90,11 @@
 
                         <!-- Kolom Kiri -->
                         <div class="col-12 col-md-6">
+                            <div class="mb-2">
+                                <label for="nama_barang_update" class="form-label">Nama Barang</label>
+                                <input type="text" class="form-control" placeholder="Nama Barang"
+                                    id="nama_barang_update" name="nama_barang" disabled>
+                            </div>
                             <div class="mb-2">
                                 <label for="no_bapb_update" class="form-label">No. BAPB</label>
                                 <input type="text" class="form-control" placeholder="No. BAPB"
@@ -125,16 +132,26 @@
 
                         <!-- Kolom Kanan -->
                         <div class="col-12 col-md-6">
+                            <div class="mb-2">
+                                <label for="kode_sumber_daya_update" class="form-label">Kode Sumber Daya</label>
+                                <input type="text" class="form-control" placeholder="Kode Sumber Daya"
+                                    id="kode_sumber_daya_update" name="kode_sumber_daya">
+                            </div>
 
                             <div class="mb-2">
-                                <label for="nama_barang_update" class="form-label">Nama Barang</label>
-                                <input type="text" class="form-control" placeholder="Nama Barang"
-                                    id="nama_barang_update" name="nama_barang" disabled>
+                                <label for="harga_satuan_update" class="form-label">Harga Satuan</label>
+                                <input type="text" class="form-control" placeholder="Harga Satuan"
+                                    id="harga_satuan_update" name="harga_satuan">
                             </div>
                             <div class="mb-2">
                                 <label for="satuan_update" class="form-label">Satuan Barang</label>
                                 <input type="text" class="form-control" placeholder="Satuan Barang"
                                     id="satuan_update" name="satuan" disabled>
+                            </div>
+                            <div class="mb-2">
+                                <label for="jumlah_update" class="form-label">Jumlah</label>
+                                <input type="text" class="form-control" placeholder="jumlah Barang"
+                                    id="jumlah_update" name="jumlah" disabled>
                             </div>
                             <div class="mb-2">
                                 <label for="harga_update" class="form-label">Harga Barang</label>
@@ -298,13 +315,41 @@
             $('#pdf_link_update').attr('href', imageUrl);
             $pdf.removeClass('d-none');
         }
-        $('#harga_update').on('input', function() {
+
+        // Perhitungan
+        // Format angka menjadi format ribuan dengan titik
+        function formatRupiah(angka) {
+            return angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        // Mengambil angka dari format rupiah
+        function ambilAngka(nilai) {
+            return parseInt(nilai.replace(/[^0-9]/g, ''), 10) || 0;
+        }
+
+        // Format Harga Satuan
+        $('#harga_satuan_update').on('input', function() {
             let angka = $(this).val().replace(/[^0-9]/g, '');
 
-            $(this).val(
-                angka.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
-            );
+            $(this).val(formatRupiah(angka));
+
+            hitungHargaUpdate();
         });
+
+        // Hitung Harga Barang
+        function hitungHargaUpdate() {
+            let hargaSatuan = ambilAngka($('#harga_satuan_update').val());
+            let jumlah = parseFloat($('#jumlah_update').val()) || 0;
+
+            let totalHarga = hargaSatuan * jumlah;
+
+            $('#harga_update').val(formatRupiah(totalHarga));
+        }
+        $('#jumlah_update').on('input change', function() {
+            hitungHargaUpdate();
+        });
+        // Perhitungan selesai
+
         $(document).on('click', '#btn_update_datatable', function(e) {
             var id = $(this).data("id");
             var tanggal_masuk = $(this).data("tanggal_masuk");
@@ -314,6 +359,7 @@
             var nama_barang = $(this).data("nama_barang");
             var jumlah = $(this).data("jumlah");
             var satuan = $(this).data("satuan");
+            var kode_sumber_daya = $(this).data("kode_sumber_daya");
             var harga = $(this).data("harga");
             var keterangan = $(this).data("keterangan");
             var foto = $(this).data("foto");
@@ -327,6 +373,7 @@
             $('#nama_barang_update').val(nama_barang);
             $('#jumlah_update').val(jumlah);
             $('#satuan_update').val(satuan);
+            $('#kode_sumber_daya_update').val(kode_sumber_daya);
             $('#harga_update').val(harga);
             $('#keterangan_update').val(keterangan);
             const fotoUrl = foto ?
@@ -341,7 +388,8 @@
             serverSide: true,
             scrollX: true,
             ajax: {
-                url: "{{ url('/pengadaan/barang_masuk_pengadaan_detail_dt') }}" + '/' + '{{ $id_bapb }}',
+                url: "{{ url('/pengadaan/barang_masuk_pengadaan_detail_dt') }}" + '/' +
+                    '{{ $id_bapb }}',
                 type: "GET"
             },
             columns: [{
@@ -358,6 +406,10 @@
                     name: "nama_barang"
                 },
                 {
+                    data: "kode_sumber_daya",
+                    name: "kode_sumber_daya"
+                },
+                {
                     data: "no_bapb",
                     name: "no_bapb"
                 },
@@ -368,6 +420,10 @@
                 {
                     data: "surat_jalan",
                     name: "surat_jalan"
+                },
+                {
+                    data: "harga_satuan",
+                    name: "harga_satuan"
                 },
                 {
                     data: "jumlah",

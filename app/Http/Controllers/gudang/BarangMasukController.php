@@ -40,7 +40,7 @@ class BarangMasukController extends Controller
     }
     public function create(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
         try {
             $rules = [
                 'no_bapb' => 'required',
@@ -187,7 +187,12 @@ class BarangMasukController extends Controller
                                 data-tanggal_masuk="' . $row->tanggal_masuk . '"
                                 data-nama_supplier="' . $row->nama_supplier . '">
                                 <i class="bi bi-pencil"></i></button>';
-                return $update;
+                $btn = $update . '<a href="' . url("/gudang/gudang_cetak_pdf/{$row->id}/") . '"
+                            class="btn btn-danger m-1"
+                            data-id="{$row->id}">
+                           PDF
+                        </a>';
+                return $btn;
             })
             ->addColumn('status', function ($row) use ($id) {
                 if ($row->status == 1) {
@@ -235,16 +240,12 @@ class BarangMasukController extends Controller
 
         return DataTables::of($data)
             ->addColumn('aksi', function ($row) use ($id) {
-                $see = '<a href="' . url("/gudang/barang_masuk_detail/{$row->id}/{$id}") . '"
-                            class="btn btn-info m-1"
+                $btn = '<a href="' . url("/gudang/gudang_cetak_pdf/{$row->id}/") . '"
+                            class="btn btn-danger m-1"
                             data-id="{$row->id}">
-                            <i class="bi bi-database-down"></i>
+                           PDF
                         </a>';
-                $update = $see . '<button class="btn btn-warning m-1" id="btn_update_datatable"
-                                data-id="' . $row->id . '"
-                                data-no_bapb="' . $row->no_bapb . '">
-                                <i class="bi bi-pencil"></i></button>';
-                return $update;
+                return $btn;
             })
             ->addColumn('status', function ($row) use ($id) {
                 if ($row->status == 2) {
@@ -316,12 +317,12 @@ class BarangMasukController extends Controller
 
         return DataTables::of($data)
             ->addColumn('aksi', function ($row) use ($id) {
-                $see = '<a href="' . url("/komersial/barang_masuk_komersial_detail/{$row->id}/{$id}") . '"
-                            class="btn btn-info m-1"
+                $btn = '<a href="' . url("/gudang/gudang_cetak_pdf/{$row->id}/") . '"
+                            class="btn btn-danger m-1"
                             data-id="{$row->id}">
-                            <i class="bi bi-database-down"></i>
+                           PDF
                         </a>';
-                return $see;
+                return $btn;
             })
             ->addColumn('status', function ($row) use ($id) {
                 if ($row->status == 3) {
@@ -396,12 +397,12 @@ class BarangMasukController extends Controller
 
         return DataTables::of($data)
             ->addColumn('aksi', function ($row) use ($id) {
-                $see = '<a href="' . url("/pengadaan/barang_masuk_pengadaan_detail/{$row->id}/{$id}") . '"
-                            class="btn btn-info m-1"
+                $btn = '<a href="' . url("/gudang/gudang_cetak_pdf/{$row->id}/") . '"
+                            class="btn btn-danger m-1"
                             data-id="{$row->id}">
-                            <i class="bi bi-database-down"></i>
+                           PDF
                         </a>';
-                return $see;
+                return $btn;
             })
             ->addColumn('status', function ($row) use ($id) {
                 if ($row->status == 4) {
@@ -545,5 +546,21 @@ class BarangMasukController extends Controller
 
             return $e->getMessage();
         }
+    }
+    public function gudang_cetak_pdf($id)
+    {
+        $user = Auth::user();
+        $karyawan = Karyawan::where('id', $user->id_karyawan)->first();
+        $bapb = BarangMasuk::with('BarangMasukDetail')->where('id', $id)->first();
+        $total_harga = BarangMasukDetail::where('id_barang_masuk', $bapb->id)
+            ->sum('harga');
+        $proyek = Proyek::where('id', $user->id_proyek)->first();
+        return view('gudang/barang_masuk/cetak_pdf', [
+            'user' => $user,
+            'karyawan' => $karyawan,
+            'bapb' => $bapb,
+            'proyek' => $proyek,
+            'total_harga' => $total_harga,
+        ]);
     }
 }

@@ -42,9 +42,11 @@
                     <tr>
                         <th>NO.</th>
                         <th>NAMA BARANG</th>
+                        <th>KODE SUMBER DAYA</th>
                         <th>NO. BAPB</th>
                         <th>TANGGAL MASUK</th>
                         <th>NO. SURAT JALAN</th>
+                        <th>HARGA SATUAN</th>
                         <th>JUMLAH BARANG</th>
                         <th>SATUAN</th>
                         <th>HARGA</th>
@@ -52,140 +54,20 @@
                         <th>KETERANGAN</th>
                         <th>PENGINPUT</th>
                         <th>FOTO SURAT JALAN</th>
-                        <th>AKSI</th>
                     </tr>
                 </thead>
                 <tbody></tbody>
                 <tfoot>
                     <tr>
-                        <th colspan="7" class="text-end">TOTAL HARGA:</th>
+                        <th colspan="9" class="text-end">TOTAL HARGA:</th>
                         <th id="total_harga" class="text-nowrap">Rp 0</th>
-                        <th colspan="5"></th>
+                        <th colspan="4"></th>
                     </tr>
                 </tfoot>
             </table>
         </div>
     </div>
 </main>
-{{-- Modal Update --}}
-
-<div class="modal fade" id="modal_update_barang" tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Update Barang</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-
-            <div class="modal-body">
-
-                <form id="form_update_barang">
-                    @csrf
-                    <input type="hidden" name="menu_id" value="{{ $menu_id }}">
-                    <input type="hidden" id="id_barang_masuk_detail_update" name="id_barang_masuk_detail">
-
-                    <div class="row g-3">
-
-                        <!-- Kolom Kiri -->
-                        <div class="col-12 col-md-6">
-                            <div class="mb-2">
-                                <label for="no_bapb_update" class="form-label">No. BAPB</label>
-                                <input type="text" class="form-control" placeholder="No. BAPB"
-                                    value="{{ $bapb->no_bapb }}" id="no_bapb_update" name="no_bapb" disabled>
-                            </div>
-
-                            <div class="mb-2">
-                                <label for="tanggal_masuk_update" class="form-label">Tanggal Masuk</label>
-                                <input type="date" class="form-control" id="tanggal_masuk_update"
-                                    name="tanggal_masuk" disabled>
-                            </div>
-
-                            <div class="mb-2">
-                                <label for="surat_jalan_update" class="form-label">No. Surat Jalan</label>
-                                <input type="text" class="form-control" placeholder="No. Surat Jalan"
-                                    id="surat_jalan_update" name="surat_jalan" disabled>
-                            </div>
-
-                            <div class="mb-2">
-                                <label for="kategori_update" class="form-label">Kategori</label>
-                                <input type="text" class="form-control" placeholder="Kategori" id="kategori_update"
-                                    name="kategori" disabled>
-                            </div>
-                            <div class="mb-2">
-                                <label for="supplier_update" class="form-label">Supplier</label>
-                                <input type="text" class="form-control" placeholder="Supplier Barang"
-                                    id="supplier_update" name="supplier" disabled>
-                            </div>
-
-                            <div class="mb-2">
-                                <label for="keterangan_update" class="form-label">Keterangan</label>
-                                <textarea class="form-control" placeholder="Keterangan" id="keterangan_update" name="keterangan" disabled></textarea>
-                            </div>
-                        </div>
-
-                        <!-- Kolom Kanan -->
-                        <div class="col-12 col-md-6">
-
-                            <div class="mb-2">
-                                <label for="nama_barang_update" class="form-label">Nama Barang</label>
-                                <input type="text" class="form-control" placeholder="Nama Barang"
-                                    id="nama_barang_update" name="nama_barang" disabled>
-                            </div>
-                            <div class="mb-2">
-                                <label for="satuan_update" class="form-label">Satuan Barang</label>
-                                <input type="text" class="form-control" placeholder="Satuan Barang"
-                                    id="satuan_update" name="satuan" disabled>
-                            </div>
-                            <div class="mb-2">
-                                <label for="harga_update" class="form-label">Harga Barang</label>
-                                <input type="text" class="form-control" placeholder="Harga Barang"
-                                    id="harga_update" name="harga">
-                            </div>
-                            <!-- Foto Surat Jalan -->
-                            <div class="row g-2">
-                                <div class="form-label fw-bold text-dark mb-2">
-                                    <i class="fa-solid fa-file-medical text-primary me-2"></i>Foto Surat Jalan
-                                </div>
-
-                                <div class="alert_pulang mb-2"></div>
-
-                                <div class="text-center rounded-3 border bg-light d-flex align-items-center justify-content-center overflow-hidden"
-                                    style="height: 240px;">
-
-                                    <img id="image_preview_update" src="" alt="Foto Surat Jalan"
-                                        class="img-fluid rounded d-none"
-                                        style="max-height: 220px; object-fit: contain;">
-
-                                    <div id="pdf_preview_update" class="d-none">
-                                        <i class="fa-solid fa-file-pdf fs-1 text-danger mb-2"></i>
-                                        <p id="file_name_display_update" class="mb-2"></p>
-                                        <a id="pdf_link_update" href="#" target="_blank" rel="noopener"
-                                            class="btn btn-outline-primary btn-sm">Lihat dokumen</a>
-                                    </div>
-
-                                    <p id="photo_empty_update" class="text-muted mb-0 d-none">
-                                        Foto belum tersedia
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </form>
-
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                    Batal
-                </button>
-                <button type="button" class="btn btn-primary" id="btn_update_barang">
-                    Simpan
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
 
 {{-- Modal TTD --}}
 <div class="modal fade" id="modal_ttd" tabindex="-1">
@@ -341,7 +223,8 @@
             serverSide: true,
             scrollX: true,
             ajax: {
-                url: "{{ url('/komersial/barang_masuk_komersial_detail_dt') }}" + '/' + '{{ $id_bapb }}',
+                url: "{{ url('/komersial/barang_masuk_komersial_detail_dt') }}" + '/' +
+                    '{{ $id_bapb }}',
                 type: "GET"
             },
             columns: [{
@@ -358,6 +241,10 @@
                     name: "nama_barang"
                 },
                 {
+                    data: "kode_sumber_daya",
+                    name: "kode_sumber_daya"
+                },
+                {
                     data: "no_bapb",
                     name: "no_bapb"
                 },
@@ -368,6 +255,10 @@
                 {
                     data: "surat_jalan",
                     name: "surat_jalan"
+                },
+                {
+                    data: "harga_satuan",
+                    name: "harga_satuan"
                 },
                 {
                     data: "jumlah",
@@ -398,12 +289,6 @@
                 {
                     data: "foto_surat_jalan",
                     name: "foto_surat_jalan"
-                },
-                {
-                    data: "aksi",
-                    name: "aksi",
-                    orderable: false,
-                    searchable: false
                 },
             ],
             order: [

@@ -42,9 +42,11 @@
                     <tr>
                         <th>NO.</th>
                         <th>NAMA BARANG</th>
+                        <th>KODE SUMBER DAYA</th>
                         <th>NO. BAPB</th>
                         <th>TANGGAL MASUK</th>
                         <th>NO. SURAT JALAN</th>
+                        <th>HARGA SATUAN</th>
                         <th>JUMLAH BARANG</th>
                         <th>SATUAN</th>
                         <th>HARGA</th>
@@ -57,9 +59,9 @@
                 <tbody></tbody>
                 <tfoot>
                     <tr>
-                        <th colspan="7" class="text-end">TOTAL HARGA:</th>
+                        <th colspan="9" class="text-end">TOTAL HARGA:</th>
                         <th id="total_harga" class="text-nowrap">Rp 0</th>
-                        <th colspan="5"></th>
+                        <th colspan="4"></th>
                     </tr>
                 </tfoot>
             </table>
@@ -357,6 +359,10 @@
                     name: "nama_barang"
                 },
                 {
+                    data: "kode_sumber_daya",
+                    name: "kode_sumber_daya"
+                },
+                {
                     data: "no_bapb",
                     name: "no_bapb"
                 },
@@ -367,6 +373,10 @@
                 {
                     data: "surat_jalan",
                     name: "surat_jalan"
+                },
+                {
+                    data: "harga_satuan",
+                    name: "harga_satuan"
                 },
                 {
                     data: "jumlah",
