@@ -31,11 +31,13 @@ class MasterProyekController extends Controller
             $rules = [
                 'nama_proyek' => 'required',
                 'akronim' => 'required',
+                'link_telegram' => 'required',
 
             ];
             $messages = [
                 'nama_proyek.required' => 'Nama Proyek wajib diisi',
                 'akronim.required' => 'Akronim wajib diisi',
+                'link_telegram.required' => 'link telegram wajib diisi',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -49,6 +51,7 @@ class MasterProyekController extends Controller
                 'id' => Uuid::uuid4(),
                 'nama_proyek' => $request->nama_proyek,
                 'akronim' => $request->akronim,
+                'link_telegram' => $request->link_telegram,
                 'created_at' => now(),
             ]);
 
@@ -71,6 +74,7 @@ class MasterProyekController extends Controller
                             <button class="btn btn-warning m-1" id="btn_update_datatable"
                                 data-id="' . $row->id . '"
                                 data-nama_proyek="' . $row->nama_proyek . '"
+                                data-link_telegram="' . $row->link_telegram . '"
                                 data-akronim="' . $row->akronim . '">
                                 <i class="bi bi-pencil"></i></button>';
                 $btn = $action . '<button id="btn_delete_datatable" class="btn btn-danger m-1" data-id="' . $row->id . '"><i class="bi bi-trash"></i></button>';
@@ -117,11 +121,13 @@ class MasterProyekController extends Controller
             $rules = [
                 'nama_proyek' => 'required',
                 'akronim' => 'required',
+                'link_telegram' => 'required',
 
             ];
             $messages = [
                 'nama_proyek.required' => 'Nama Proyek wajib diisi',
                 'akronim.required' => 'Akronim wajib diisi',
+                'link_telegram.required' => 'Link telegram wajib diisi',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -134,6 +140,7 @@ class MasterProyekController extends Controller
             Proyek::where('id', $request->id_proyek_update)->update([
                 'nama_proyek' => $request->nama_proyek,
                 'akronim' => $request->akronim,
+                'link_telegram' => $request->link_telegram,
                 'updated_at' => now(),
             ]);
 

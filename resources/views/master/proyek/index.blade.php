@@ -13,6 +13,7 @@
                         <th>NO.</th>
                         <th>NAMA PROYEK</th>
                         <th>AKRONIM</th>
+                        <th>LINK TELEGRAM</th>
                         <th>AKSI</th>
                     </tr>
                 </thead>
@@ -42,6 +43,11 @@
                         <label for="nama_proyek" class="form-label">Akronim</label>
                         <input type="text" class="form-control" placeholder="Akronim" id="akronim_add"
                             name="akronim">
+                    </div>
+                    <div class="mb-2">
+                        <label for="link_telegram" class="form-label">Link Telegram</label>
+                        <input type="text" class="form-control" placeholder="Akronim" id="link_telegram_add"
+                            name="link_telegram">
                     </div>
                 </form>
             </div>
@@ -94,8 +100,12 @@
                         <input type="text" class="form-control" id="nama_proyek_update" name="nama_proyek">
                     </div>
                     <div class="mb-2">
-                        <label for="nama_proyek" class="form-label">Akronim</label>
+                        <label for="akronim" class="form-label">Akronim</label>
                         <input type="text" class="form-control" id="akronim_update" name="akronim">
+                    </div>
+                    <div class="mb-2">
+                        <label for="link_telegram" class="form-label">Link Telegram</label>
+                        <input type="text" class="form-control" id="link_telegram_update" name="link_telegram">
                     </div>
                 </form>
             </div>
@@ -113,7 +123,16 @@
 <!-- DataTables JS -->
 <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
 <script>
-    $(document).on('input', 'input[type="text"]', function() {
+    $(document).on('input', '#nama_proyek_add', function() {
+        this.value = this.value.toUpperCase();
+    });
+    $(document).on('input', '#akronim_add', function() {
+        this.value = this.value.toUpperCase();
+    });
+    $(document).on('input', '#nama_proyek_update', function() {
+        this.value = this.value.toUpperCase();
+    });
+    $(document).on('input', '#akronim_update', function() {
         this.value = this.value.toUpperCase();
     });
     $(document).ready(function() {
@@ -137,9 +156,11 @@
             var id = $(this).data("id");
             var nama_proyek = $(this).data("nama_proyek");
             var akronim = $(this).data("akronim");
+            var link_telegram = $(this).data("link_telegram");
             $('#id_proyek_update').val(id);
             $('#nama_proyek_update').val(nama_proyek);
             $('#akronim_update').val(akronim);
+            $('#link_telegram_update').val(link_telegram);
             $('#modal_update_proyek').modal('show');
         });
         const table = $('#tabel_proyek').DataTable({
@@ -166,6 +187,10 @@
                 {
                     data: "akronim",
                     name: "akronim"
+                },
+                {
+                    data: "link_telegram",
+                    name: "link_telegram"
                 },
                 {
                     data: "aksi",

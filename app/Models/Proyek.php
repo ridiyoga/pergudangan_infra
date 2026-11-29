@@ -18,6 +18,7 @@ class Proyek extends Model
         'id',
         'nama_proyek',
         'akronim',
+        'link_telegram',
         'created_at',
         'updated_at',
     ];
