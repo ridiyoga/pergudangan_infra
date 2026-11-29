@@ -33,7 +33,7 @@
     <h3 class="h3 mb-0">Barang Masuk (Keuangan)</h3>
     <div class="my-3">
         <div class="shadow mb-2 p-2 p-sm-3 table-responsive bg-white">
-            @if ($bapb->status == 2 || $bapb->status == 3)
+            @if ($bapb->status == 3 || $bapb->status == 4)
                 <button id="btn_tambah_ttd" type="button" class="btn btn-danger my-3"><i
                         class="bi bi-check-all"></i>&nbsp;Selesai</button>
             @endif
@@ -244,7 +244,6 @@
     </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <!-- DataTables CSS -->
 <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
 
@@ -341,7 +340,7 @@
             serverSide: true,
             scrollX: true,
             ajax: {
-                url: "{{ url('/barang_masuk_keuangan_detail_dt') }}" + '/' + '{{ $id_bapb }}',
+                url: "{{ url('/keuangan/barang_masuk_keuangan_detail_dt') }}" + '/' + '{{ $id_bapb }}',
                 type: "GET"
             },
             columns: [{
@@ -418,7 +417,7 @@
             const formData = new FormData($('#form_update_barang')[0]);
 
             $.ajax({
-                url: "{{ url('/barang_masuk_keuangan_detail_update') }}",
+                url: "{{ url('/keuangan/barang_masuk_keuangan_detail_update') }}",
                 type: "POST",
                 data: formData,
                 dataType: 'json',
@@ -485,7 +484,7 @@
             );
 
             $.ajax({
-                url: "{{ url('/barang_masuk_keuangan_detail/selesai_ttd') }}",
+                url: "{{ url('/keuangan/barang_masuk_keuangan_detail/selesai_ttd') }}",
                 type: "POST",
                 data: $('#form_tambah_barang_masuk').serialize(),
                 dataType: 'json',
@@ -510,7 +509,7 @@
                     }).then(() => {
                         table.ajax.reload(() => {
                             window.location.href =
-                                "{{ url('/barang_masuk_keuangan') }}/" +
+                                "{{ url('/keuangan/barang_masuk_keuangan') }}/" +
                                 "{{ $menu_id }}";
                         });
                     });

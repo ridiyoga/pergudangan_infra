@@ -40,6 +40,10 @@
                         type="button" role="tab" aria-controls="home" aria-selected="true">Gudang</button>
                 </li>
                 <li class="nav-item">
+                    <button class="nav-link" id="pengadaan-tab" data-bs-toggle="tab" data-bs-target="#pengadaan"
+                        type="button" role="tab" aria-controls="pengadaan" aria-selected="false">Pengadaan</button>
+                </li>
+                <li class="nav-item">
                     <button class="nav-link" id="komersial-tab" data-bs-toggle="tab" data-bs-target="#komersial"
                         type="button" role="tab" aria-controls="komersial" aria-selected="false">Komersial</button>
                 </li>
@@ -71,9 +75,9 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="tab-pane" id="komersial" role="tabpanel" aria-labelledby="komersial-tab" tabindex="0">
+                <div class="tab-pane" id="pengadaan" role="tabpanel" aria-labelledby="pengadaan-tab" tabindex="0">
                     <div class="my-3">
-                        <table id="tabel_komersial" class="table" style="font-size: small;">
+                        <table id="tabel_pengadaan" class="table" style="font-size: small;">
                             <thead>
                                 <tr>
                                     <th>NO.</th>
@@ -83,9 +87,31 @@
                                     <th>PENGINPUT / PENGEDIT</th>
                                     <th>TTD GUDANG</th>
                                     <th>STATUS</th>
-                                    <th>NAMA KOMERSIAL</th>
-                                    <th>TTD KOMERSIAL</th>
+                                    <th>NAMA PENGADAAN</th>
+                                    <th>TTD PENGADAAN</th>
                                     <th>DIBUAT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="tab-pane" id="komersial" role="tabpanel" aria-labelledby="komersial-tab" tabindex="0">
+                    <div class="my-3">
+                        <table id="tabel_komersial" class="table" style="font-size: small;">
+                            <thead>
+                                <tr>
+                                    <th>NO.</th>
+                                    <th>No. BAPB</th>
+                                    <th>TANGGAL MASUK</th>
+                                    <th>NAMA SUPPLIER</th>
+                                    <th>GUDANG</th>
+                                    <th>NAMA PENGADAAN</th>
+                                    <th>STATUS</th>
+                                    <th>KOMERSIAL</th>
+                                    <th>TTD KOMERSIAL</th>
+                                    <th>DSISETUJUI PADA</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -120,8 +146,8 @@
                                     <svg width="120" height="120" viewBox="0 0 120 120" fill="none"
                                         xmlns="http://www.w3.org/2000/svg">
 
-                                        <rect x="25" y="25" width="70" height="70" rx="8" ry="8"
-                                            stroke="#CED4DA" stroke-width="2" />
+                                        <rect x="25" y="25" width="70" height="70" rx="8"
+                                            ry="8" stroke="#CED4DA" stroke-width="2" />
 
                                         <path d="M35 35H85" stroke="#E6E8EB" stroke-width="1.5"
                                             stroke-linecap="round" />
@@ -141,7 +167,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div id="table_komersial_div">
+                        <div id="table_pengadaan_div">
                             <table id="tabel_keuangan" class="table" style="font-size: small;">
                                 <thead>
                                     <tr>
@@ -150,7 +176,7 @@
                                         <th>TANGGAL MASUK</th>
                                         <th>NAMA SUPPLIER</th>
                                         <th>GUDANG</th>
-                                        <th>KOMERSIAL</th>
+                                        <th>PENGADAAN</th>
                                         <th>STATUS</th>
                                         <th>KEUANGAN</th>
                                         <th>TTD KEUANGAN</th>
@@ -372,7 +398,7 @@
             responsive: true,
             serverSide: true,
             ajax: {
-                url: "{{ url('/barang_masuk_dt/') }}" + '/' + "{{ $menu_id }}",
+                url: "{{ url('/gudang/barang_masuk_dt/') }}" + '/' + "{{ $menu_id }}",
                 type: "GET"
             },
             columns: [{
@@ -423,13 +449,13 @@
             table.ajax.reload(null, false);
         });
 
-        const table2 = $('#tabel_komersial').DataTable({
+        const table2 = $('#tabel_pengadaan').DataTable({
             processing: true,
             responsive: true,
             serverSide: true,
 
             ajax: {
-                url: "{{ url('/barang_masuk_dt2/') }}" + '/' + "{{ $menu_id }}",
+                url: "{{ url('/gudang/barang_masuk_dt2/') }}" + '/' + "{{ $menu_id }}",
                 data: {
                     start_date: '1000-01-01',
                     end_date: '9999-12-31'
@@ -485,62 +511,17 @@
                 [1, 'asc']
             ],
         });
-        $('#komersial-tab').on('click', function() {
+        $('#pengadaan-tab').on('click', function() {
             table2.ajax.reload(null, false);
         });
-        // Filter table
-
-        const start = moment().subtract(29, 'days');
-        const end = moment();
-
-        function cb(start, end) {
-            lstart = start.format('YYYY-MM-DD');
-            lend = end.format('YYYY-MM-DD');
-            $('#start_date').val(lstart);
-            $('#end_date').val(lend);
-            $('#reportrange .date_daterange').html(start.format('D MMMM YYYY') + ' - ' + end.format(
-                'D MMMM YYYY'));
-            // console.log(start, end);
-
-        }
-
-        $('#reportrange').daterangepicker({
-            startDate: start,
-            endDate: end,
-            ranges: {
-                'Today': [moment(), moment()],
-                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
-                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
-                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
-                'This Month': [moment().startOf('month'), moment().endOf('month')],
-                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1,
-                    'month').endOf('month')]
-            }
-        }, cb);
-
-        cb(start, end);
-        $('#table_komersial_div').hide();
-        $('#btn_filter').click(function(e) {
-
-            $('#table_komersial_div').show();
-            $('#content_null').empty();
-            table3.ajax.reload(null, true);
-
-
-        });
-        var start_date = $('#start_date').val() || '';
-        var end_date = $('#end_date').val() || '';
-        const table3 = $('#tabel_keuangan').DataTable({
+        const table3 = $('#tabel_komersial').DataTable({
             processing: true,
             responsive: true,
             serverSide: true,
 
             ajax: {
-                url: "{{ url('/barang_masuk_dt3/') }}" + '/' + "{{ $menu_id }}",
-                data: function(d) {
-                    d.start_date = $('#start_date').val();
-                    d.end_date = $('#end_date').val();
-                }
+                url: "{{ url('/komersial/barang_masuk_komersial_dt2/') }}" + '/' + "{{ $menu_id }}",
+                type: "GET"
             },
             columns: [{
                     data: "id",
@@ -589,6 +570,114 @@
                 },
             ],
             order: [
+                [7, 'asc']
+            ],
+        });
+        $('#komersial-tab').on('click', function() {
+            table3.ajax.reload(null, false);
+        });
+
+        // Filter table
+
+        const start = moment().subtract(29, 'days');
+        const end = moment();
+
+        function cb(start, end) {
+            lstart = start.format('YYYY-MM-DD');
+            lend = end.format('YYYY-MM-DD');
+            $('#start_date').val(lstart);
+            $('#end_date').val(lend);
+            $('#reportrange .date_daterange').html(start.format('D MMMM YYYY') + ' - ' + end.format(
+                'D MMMM YYYY'));
+            // console.log(start, end);
+
+        }
+
+        $('#reportrange').daterangepicker({
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1,
+                    'month').endOf('month')]
+            }
+        }, cb);
+
+        cb(start, end);
+        $('#table_pengadaan_div').hide();
+        $('#btn_filter').click(function(e) {
+
+            $('#table_pengadaan_div').show();
+            $('#content_null').empty();
+            table4.ajax.reload(null, true);
+
+
+        });
+        var start_date = $('#start_date').val() || '';
+        var end_date = $('#end_date').val() || '';
+        const table4 = $('#tabel_keuangan').DataTable({
+            processing: true,
+            responsive: true,
+            serverSide: true,
+
+            ajax: {
+                url: "{{ url('/gudang/barang_masuk_dt3/') }}" + '/' + "{{ $menu_id }}",
+                data: function(d) {
+                    d.start_date = $('#start_date').val();
+                    d.end_date = $('#end_date').val();
+                }
+            },
+            columns: [{
+                    data: "id",
+                    name: "id",
+                    orderable: false,
+                    searchable: false,
+                    render: function(data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
+                },
+                {
+                    data: "no_bapb",
+                    name: "no_bapb"
+                },
+                {
+                    data: "tanggal_masuk",
+                    name: "tanggal_masuk"
+                },
+                {
+                    data: "nama_supplier",
+                    name: "nama_supplier"
+                },
+                {
+                    data: "nama_karyawan",
+                    name: "nama_karyawan"
+                },
+                {
+                    data: "nama_atasan2",
+                    name: "nama_atasan2"
+                },
+                {
+                    data: "status",
+                    name: "status"
+                },
+                {
+                    data: "nama_atasan4",
+                    name: "nama_atasan4"
+                },
+                {
+                    data: "ttd_atasan4",
+                    name: "ttd_atasan4"
+                },
+                {
+                    data: "waktu_atasan4",
+                    name: "waktu_atasan4"
+                },
+            ],
+            order: [
                 [1, 'asc']
             ],
         });
@@ -600,7 +689,7 @@
             // );
 
             $.ajax({
-                url: "{{ url('/barang_masuk_create') }}",
+                url: "{{ url('/gudang/barang_masuk_create') }}",
                 type: "POST",
                 data: $('#form_tambah_barang_masuk').serialize(),
                 dataType: 'json',
@@ -625,7 +714,7 @@
                     }).then(() => {
                         table.ajax.reload(() => {
                             window.location.href =
-                                "{{ url('/barang_masuk_detail') }}/" + data
+                                "{{ url('/gudang/barang_masuk_detail') }}/" + data
                                 .id_bapb +
                                 "/{{ $menu_id }}";
                         });
@@ -657,7 +746,7 @@
             e.preventDefault();
 
             $.ajax({
-                url: "{{ url('/barang_masuk_delete') }}",
+                url: "{{ url('/gudang/barang_masuk_delete') }}",
                 type: "POST",
                 data: $('#form_delete_barang_masuk').serialize(),
                 dataType: 'json',
@@ -709,7 +798,7 @@
             e.preventDefault();
 
             $.ajax({
-                url: "{{ url('/barang_masuk_update') }}",
+                url: "{{ url('/gudang/barang_masuk_update') }}",
                 type: "POST",
                 data: $('#form_update_barang_masuk').serialize(),
                 dataType: 'json',

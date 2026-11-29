@@ -18,6 +18,7 @@ class Jabatan extends Model
     protected $fillable = [
         'id',
         'nama_jabatan',
+        'level',
         'created_at',
         'updated_at',
     ];

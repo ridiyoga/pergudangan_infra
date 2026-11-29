@@ -2,12 +2,14 @@
 
 use App\Http\Controllers\BarangController;
 use App\Http\Controllers\BarangKategoriController;
-use App\Http\Controllers\BarangMasukController;
-use App\Http\Controllers\BarangMasukDetailController;
-use App\Http\Controllers\BarangMasukDetailKeuanganController;
-use App\Http\Controllers\BarangMasukDetailKomersialController;
-use App\Http\Controllers\BarangMasukKeuanganController;
-use App\Http\Controllers\BarangMasukKomersialController;
+use App\Http\Controllers\gudang\BarangMasukController;
+use App\Http\Controllers\gudang\BarangMasukDetailController;
+use App\Http\Controllers\keuangan\BarangMasukDetailKeuanganController;
+use App\Http\Controllers\komersial\BarangMasukDetailKomersialController;
+use App\Http\Controllers\pengadaan\BarangMasukDetailPengadaanController;
+use App\Http\Controllers\keuangan\BarangMasukKeuanganController;
+use App\Http\Controllers\komersial\BarangMasukKomersialController;
+use App\Http\Controllers\pengadaan\BarangMasukPengadaanController;
 use App\Http\Controllers\BarangSupplierController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KaryawanController;
@@ -103,44 +105,58 @@ Route::middleware('auth')->group(function () {
     Route::post('/supplier_update', [BarangSupplierController::class, 'update'])->name('supplier_update');
 
     // Barang Masuk
-    Route::get('/barang_masuk/{menu_id}', [BarangMasukController::class, 'index'])->name('barang_masuk');
-    Route::post('/barang_masuk_create', [BarangMasukController::class, 'create'])->name('barang_masuk_create');
-    Route::get('/barang_masuk_dt/{id}', [BarangMasukController::class, 'barang_masuk_dt'])->name('barang_masuk_dt');
-    Route::get('/barang_masuk_dt2/{id}', [BarangMasukController::class, 'barang_masuk_dt2'])->name('barang_masuk_dt2');
-    Route::get('/barang_masuk_dt3/{id}', [BarangMasukController::class, 'barang_masuk_dt3'])->name('barang_masuk_dt3');
-    Route::post('/barang_masuk_update', [BarangMasukController::class, 'update'])->name('barang_masuk_update');
+    Route::get('/gudang/barang_masuk/{menu_id}', [BarangMasukController::class, 'index'])->name('barang_masuk');
+    Route::post('/gudang/barang_masuk_create', [BarangMasukController::class, 'create'])->name('barang_masuk_create');
+    Route::get('/gudang/barang_masuk_dt/{id}', [BarangMasukController::class, 'barang_masuk_dt'])->name('barang_masuk_dt');
+    Route::get('/gudang/barang_masuk_dt2/{id}', [BarangMasukController::class, 'barang_masuk_dt2'])->name('barang_masuk_dt2');
+    Route::get('/gudang/barang_masuk_dt3/{id}', [BarangMasukController::class, 'barang_masuk_dt3'])->name('barang_masuk_dt3');
+    Route::get('/gudang/barang_masuk_dt4/{id}', [BarangMasukController::class, 'barang_masuk_dt4'])->name('barang_masuk_dt4');
+    Route::post('/gudang/barang_masuk_update', [BarangMasukController::class, 'update'])->name('barang_masuk_update');
 
     // Barang Masuk Detail
-    Route::get('/barang_masuk_detail/get_barang/{id_kategori}', [BarangMasukDetailController::class, 'get_barang'])->name('get_barang');
-    Route::get('/barang_masuk_detail/{id}/{menu_id}', [BarangMasukDetailController::class, 'index'])->name('barang_masuk_detail');
-    Route::post('/barang_masuk_detail/selesai_ttd', [BarangMasukDetailController::class, 'selesai_ttd'])->name('barang_masuk_selesai');
-    Route::post('/barang_masuk_detail_create', [BarangMasukDetailController::class, 'create'])->name('barang_masuk_detail_create');
-    Route::get('/barang_masuk_detail_dt/{id}', [BarangMasukDetailController::class, 'barang_masuk_detail_dt'])->name('barang_masuk_detail_dt');
-    Route::post('/barang_masuk_detail_delete', [BarangMasukDetailController::class, 'delete'])->name('barang_masuk_detail_delete');
-    Route::post('/barang_masuk_detail_update', [BarangMasukDetailController::class, 'update'])->name('barang_masuk_detail_update');
+    Route::get('/gudang/barang_masuk_detail/get_barang/{id_kategori}', [BarangMasukDetailController::class, 'get_barang'])->name('get_barang');
+    Route::get('/gudang/barang_masuk_detail/{id}/{menu_id}', [BarangMasukDetailController::class, 'index'])->name('barang_masuk_detail');
+    Route::post('/gudang/barang_masuk_detail/selesai_ttd', [BarangMasukDetailController::class, 'selesai_ttd'])->name('barang_masuk_selesai');
+    Route::post('/gudang/barang_masuk_detail_create', [BarangMasukDetailController::class, 'create'])->name('barang_masuk_detail_create');
+    Route::get('/gudang/barang_masuk_detail_dt/{id}', [BarangMasukDetailController::class, 'barang_masuk_detail_dt'])->name('barang_masuk_detail_dt');
+    Route::post('/gudang/barang_masuk_detail_delete', [BarangMasukDetailController::class, 'delete'])->name('barang_masuk_detail_delete');
+    Route::post('/gudang/barang_masuk_detail_update', [BarangMasukDetailController::class, 'update'])->name('barang_masuk_detail_update');
+
+    // Barang Masuk Pengadaan
+    Route::get('/pengadaan/barang_masuk_pengadaan/{menu_id}', [BarangMasukPengadaanController::class, 'index'])->name('barang_masuk_pengadaan');
+    Route::get('/pengadaan/barang_masuk_pengadaan_dt/{id}', [BarangMasukPengadaanController::class, 'barang_masuk_pengadaan_dt'])->name('barang_masuk_pengadaan_dt');
+    Route::get('/pengadaan/barang_masuk_pengadaan_dt2/{id}', [BarangMasukPengadaanController::class, 'barang_masuk_pengadaan_dt2'])->name('barang_masuk_pengadaan_dt2');
+    Route::get('/pengadaan/barang_masuk_pengadaan_dt3/{id}', [BarangMasukPengadaanController::class, 'barang_masuk_pengadaan_dt3'])->name('barang_masuk_pengadaan_dt3');
+
+    // Barang Masuk Pengadaan Detail
+    Route::get('/pengadaan/barang_masuk_pengadaan_detail/{id}/{menu_id}', [BarangMasukDetailPengadaanController::class, 'index'])->name('barang_masuk_pengadaan_detail');
+    Route::post('/pengadaan/barang_masuk_pengadaan_detail/selesai_ttd', [BarangMasukDetailPengadaanController::class, 'selesai_ttd'])->name('barang_masuk_pengadaan_selesai');
+    Route::get('/pengadaan/barang_masuk_pengadaan_detail_dt/{id}', [BarangMasukDetailPengadaanController::class, 'barang_masuk_pengadaan_detail_dt'])->name('barang_masuk_pengadaan_detail_dt');
+    Route::post('/pengadaan/barang_masuk_pengadaan_detail_update', [BarangMasukDetailPengadaanController::class, 'update'])->name('barang_masuk_pengadaan_detail_update');
 
     // Barang Masuk Komersial
-    Route::get('/barang_masuk_komersial/{menu_id}', [BarangMasukKomersialController::class, 'index'])->name('barang_masuk_komersial');
-    Route::get('/barang_masuk_komersial_dt/{id}', [BarangMasukKomersialController::class, 'barang_masuk_komersial_dt'])->name('barang_masuk_komersial_dt');
-    Route::get('/barang_masuk_komersial_dt2/{id}', [BarangMasukKomersialController::class, 'barang_masuk_komersial_dt2'])->name('barang_masuk_komersial_dt2');
+    Route::get('/komersial/barang_masuk_komersial/{menu_id}', [BarangMasukKomersialController::class, 'index'])->name('barang_masuk_komersial');
+    Route::get('/komersial/barang_masuk_komersial_dt/{id}', [BarangMasukKomersialController::class, 'barang_masuk_komersial_dt'])->name('barang_masuk_komersial_dt');
+    Route::get('/komersial/barang_masuk_komersial_dt2/{id}', [BarangMasukKomersialController::class, 'barang_masuk_komersial_dt2'])->name('barang_masuk_komersial_dt2');
+    Route::get('/komersial/barang_masuk_komersial_dt3/{id}', [BarangMasukKomersialController::class, 'barang_masuk_komersial_dt3'])->name('barang_masuk_komersial_dt3');
 
     // Barang Masuk Komersial Detail
-    Route::get('/barang_masuk_komersial_detail/{id}/{menu_id}', [BarangMasukDetailKomersialController::class, 'index'])->name('barang_masuk_komersial_detail');
-    Route::post('/barang_masuk_komersial_detail/selesai_ttd', [BarangMasukDetailKomersialController::class, 'selesai_ttd'])->name('barang_masuk_komersial_selesai');
-    Route::get('/barang_masuk_komersial_detail_dt/{id}', [BarangMasukDetailKomersialController::class, 'barang_masuk_komersial_detail_dt'])->name('barang_masuk_komersial_detail_dt');
-    Route::post('/barang_masuk_komersial_detail_update', [BarangMasukDetailKomersialController::class, 'update'])->name('barang_masuk_komersial_detail_update');
+    Route::get('/komersial/barang_masuk_komersial_detail/{id}/{menu_id}', [BarangMasukDetailKomersialController::class, 'index'])->name('barang_masuk_komersial_detail');
+    Route::post('/komersial/barang_masuk_komersial_detail/selesai_ttd', [BarangMasukDetailKomersialController::class, 'selesai_ttd'])->name('barang_masuk_komersial_selesai');
+    Route::get('/komersial/barang_masuk_komersial_detail_dt/{id}', [BarangMasukDetailKomersialController::class, 'barang_masuk_komersial_detail_dt'])->name('barang_masuk_komersial_detail_dt');
+    Route::post('/komersial/barang_masuk_komersial_detail_update', [BarangMasukDetailKomersialController::class, 'update'])->name('barang_masuk_komersial_detail_update');
 
     // Barang Masuk Keuangan
-    Route::get('/barang_masuk_keuangan/{menu_id}', [BarangMasukKeuanganController::class, 'index'])->name('barang_masuk_keuangan');
-    Route::get('/barang_masuk_keuangan_dt/{id}', [BarangMasukKeuanganController::class, 'barang_masuk_keuangan_dt'])->name('barang_masuk_keuangan_dt');
-    Route::get('/barang_masuk_keuangan_dt2/{id}', [BarangMasukKeuanganController::class, 'barang_masuk_keuangan_dt2'])->name('barang_masuk_keuangan_dt2');
-    Route::get('/keuangan_cetak_pdf/{id}', [BarangMasukKeuanganController::class, 'keuangan_cetak_pdf'])->name('keuangan_cetak_pdf');
+    Route::get('/keuangan/barang_masuk_keuangan/{menu_id}', [BarangMasukKeuanganController::class, 'index'])->name('barang_masuk_keuangan');
+    Route::get('/keuangan/barang_masuk_keuangan_dt/{id}', [BarangMasukKeuanganController::class, 'barang_masuk_keuangan_dt'])->name('barang_masuk_keuangan_dt');
+    Route::get('/keuangan/barang_masuk_keuangan_dt2/{id}', [BarangMasukKeuanganController::class, 'barang_masuk_keuangan_dt2'])->name('barang_masuk_keuangan_dt2');
+    Route::get('/keuangan/keuangan_cetak_pdf/{id}', [BarangMasukKeuanganController::class, 'keuangan_cetak_pdf'])->name('keuangan_cetak_pdf');
 
     // Barang Masuk Keuangan Detail
-    Route::get('/barang_masuk_keuangan_detail/{id}/{menu_id}', [BarangMasukDetailKeuanganController::class, 'index'])->name('barang_masuk_keuangan_detail');
-    Route::post('/barang_masuk_keuangan_detail/selesai_ttd', [BarangMasukDetailKeuanganController::class, 'selesai_ttd'])->name('barang_masuk_keuangan_selesai');
-    Route::get('/barang_masuk_keuangan_detail_dt/{id}', [BarangMasukDetailKeuanganController::class, 'barang_masuk_keuangan_detail_dt'])->name('barang_masuk_keuangan_detail_dt');
-    Route::post('/barang_masuk_keuangan_detail_update', [BarangMasukDetailKeuanganController::class, 'update'])->name('barang_masuk_keuangan_detail_update');
+    Route::get('/keuangan/barang_masuk_keuangan_detail/{id}/{menu_id}', [BarangMasukDetailKeuanganController::class, 'index'])->name('barang_masuk_keuangan_detail');
+    Route::post('/keuangan/barang_masuk_keuangan_detail/selesai_ttd', [BarangMasukDetailKeuanganController::class, 'selesai_ttd'])->name('barang_masuk_keuangan_selesai');
+    Route::get('/keuangan/barang_masuk_keuangan_detail_dt/{id}', [BarangMasukDetailKeuanganController::class, 'barang_masuk_keuangan_detail_dt'])->name('barang_masuk_keuangan_detail_dt');
+    Route::post('/keuangan/barang_masuk_keuangan_detail_update', [BarangMasukDetailKeuanganController::class, 'update'])->name('barang_masuk_keuangan_detail_update');
 
 
     // Route::get('/laporan_gudang_masuk/{menu_id}', [BarangMasukKeuanganController::class, 'index'])->name('laporan_gudang_masuk');

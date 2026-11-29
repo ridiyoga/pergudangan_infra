@@ -12,6 +12,7 @@
                     <tr>
                         <th>NO.</th>
                         <th>NAMA JABATAN</th>
+                        <th>LEVEL</th>
                         <th>AKSI</th>
                     </tr>
                 </thead>
@@ -36,6 +37,11 @@
                         <label for="nama_jabatan" class="form-label">Nama Jabatan</label>
                         <input type="text" class="form-control" placeholder="Nama Jabatan" id="nama_jabatan_add"
                             name="nama_jabatan">
+                    </div>
+                    <div class="mb-2">
+                        <label for="level" class="form-label">Level</label>
+                        <input type="number" class="form-control" placeholder="Nama Jabatan" id="level_add"
+                            name="level">
                     </div>
                 </form>
             </div>
@@ -87,6 +93,10 @@
                         <input type="hidden" class="form-control" id="id_jabatan_update" name="id_jabatan_update">
                         <input type="text" class="form-control" id="nama_jabatan_update" name="nama_jabatan">
                     </div>
+                    <div class="mb-2">
+                        <label for="level" class="form-label">Level</label>
+                        <input type="number" class="form-control" id="level_update" name="level">
+                    </div>
                 </form>
             </div>
             <div class="modal-footer">
@@ -97,7 +107,6 @@
     </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <!-- DataTables CSS -->
 <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
 
@@ -127,8 +136,10 @@
         $(document).on('click', '#btn_update_datatable', function(e) {
             var id = $(this).data("id");
             var nama_jabatan = $(this).data("nama_jabatan");
+            var level = $(this).data("level");
             $('#id_jabatan_update').val(id);
             $('#nama_jabatan_update').val(nama_jabatan);
+            $('#level_update').val(level);
             $('#modal_update_jabatan').modal('show');
         });
         const table = $('#tabel_jabatan').DataTable({
@@ -151,6 +162,10 @@
                 {
                     data: "nama_jabatan",
                     name: "nama_jabatan"
+                },
+                {
+                    data: "level",
+                    name: "level"
                 },
                 {
                     data: "aksi",

@@ -7,8 +7,8 @@
         <div class="shadow mb-2 p-3 table-responsive bg-white">
             <ul class="nav nav-tabs" id="myTab" role="tablist">
                 <li class="nav-item">
-                    <button class="nav-link active" id="komersial-tab" data-bs-toggle="tab" data-bs-target="#home"
-                        type="button" role="tab" aria-controls="home" aria-selected="true">Komersial</button>
+                    <button class="nav-link active" id="pengadaan-tab" data-bs-toggle="tab" data-bs-target="#home"
+                        type="button" role="tab" aria-controls="home" aria-selected="true">Pengadaan</button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-link" id="keuangan-tab" data-bs-toggle="tab" data-bs-target="#keuangan"
@@ -18,7 +18,7 @@
 
             <!-- Tab panes -->
             <div class="tab-content">
-                <div class="tab-pane active" id="home" role="tabpanel" aria-labelledby="komersial-tab"
+                <div class="tab-pane active" id="home" role="tabpanel" aria-labelledby="pengadaan-tab"
                     tabindex="0">
                     <table id="tabel_barang_masuk" class="table" style="font-size: small;">
                         <thead>
@@ -28,7 +28,7 @@
                                 <th>TANGGAL MASUK</th>
                                 <th>NAMA SUPPLIER</th>
                                 <th>GUDANG</th>
-                                <th>KOMERSIAL</th>
+                                <th>PENGADAAN</th>
                                 <th>STATUS</th>
                                 <th>AKSI</th>
                             </tr>
@@ -47,7 +47,7 @@
                                     <th>TANGGAL MASUK</th>
                                     <th>NAMA SUPPLIER</th>
                                     <th>GUDANG</th>
-                                    <th>KOMERSIAL</th>
+                                    <th>PENGADAAN</th>
                                     <th>STATUS</th>
                                     <th>KEUANGAN</th>
                                     <th>TTD KEUANGAN</th>
@@ -110,7 +110,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div id="table_komersial_div">
+                        <div id="table_pengadaan_div">
                             <table id="tabel_keuangan" class="table" style="font-size: small;">
                                 <thead>
                                     <tr>
@@ -119,7 +119,7 @@
                                         <th>TANGGAL MASUK</th>
                                         <th>NAMA SUPPLIER</th>
                                         <th>GUDANG</th>
-                                        <th>KOMERSIAL</th>
+                                        <th>PENGADAAN</th>
                                         <th>STATUS</th>
                                         <th>KEUANGAN</th>
                                         <th>TTD KEUANGAN</th>
@@ -157,7 +157,7 @@
             responsive: true,
             serverSide: true,
             ajax: {
-                url: "{{ url('/barang_masuk_keuangan_dt/') }}" + '/' + "{{ $menu_id }}",
+                url: "{{ url('/keuangan/barang_masuk_keuangan_dt/') }}" + '/' + "{{ $menu_id }}",
                 type: "GET"
             },
             columns: [{
@@ -204,7 +204,7 @@
                 [1, 'asc']
             ],
         });
-        $('#komersial-tab').on('click', function() {
+        $('#pengadaan-tab').on('click', function() {
             table.ajax.reload(null, false);
         });
 
@@ -239,10 +239,10 @@
         }, cb);
 
         cb(start, end);
-        $('#table_komersial_div').hide();
+        $('#table_pengadaan_div').hide();
         $('#btn_filter').click(function(e) {
 
-            $('#table_komersial_div').show();
+            $('#table_pengadaan_div').show();
             $('#content_null').empty();
             table2.ajax.reload(null, true);
 
@@ -256,7 +256,7 @@
             serverSide: true,
 
             ajax: {
-                url: "{{ url('/barang_masuk_keuangan_dt2/') }}" + '/' + "{{ $menu_id }}",
+                url: "{{ url('/keuangan/barang_masuk_keuangan_dt2/') }}" + '/' + "{{ $menu_id }}",
                 data: function(d) {
                     d.start_date = $('#start_date').val();
                     d.end_date = $('#end_date').val();
@@ -296,16 +296,16 @@
                     name: "status"
                 },
                 {
-                    data: "nama_atasan3",
-                    name: "nama_atasan3"
+                    data: "nama_atasan4",
+                    name: "nama_atasan4"
                 },
                 {
-                    data: "ttd_atasan3",
-                    name: "ttd_atasan3"
+                    data: "ttd_atasan4",
+                    name: "ttd_atasan4"
                 },
                 {
-                    data: "waktu_atasan3",
-                    name: "waktu_atasan3"
+                    data: "waktu_atasan4",
+                    name: "waktu_atasan4"
                 },
                 {
                     data: "aksi",

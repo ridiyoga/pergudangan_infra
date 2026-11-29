@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\gudang;
 
+use App\Http\Controllers\Controller;
 use App\Models\Area;
 use App\Models\BarangMasuk;
 use App\Models\BarangMasukDetail;
@@ -39,7 +40,7 @@ class BarangMasukController extends Controller
     }
     public function create(Request $request)
     {
-        // dd($request->all());
+        dd($request->all());
         try {
             $rules = [
                 'no_bapb' => 'required',
@@ -175,7 +176,7 @@ class BarangMasukController extends Controller
 
         return DataTables::of($data)
             ->addColumn('aksi', function ($row) use ($id) {
-                $see = '<a href="' . url("/barang_masuk_detail/{$row->id}/{$id}") . '"
+                $see = '<a href="' . url("/gudang/barang_masuk_detail/{$row->id}/{$id}") . '"
                             class="btn btn-info m-1"
                             data-id="{$row->id}">
                             <i class="bi bi-database-down"></i>
@@ -234,7 +235,7 @@ class BarangMasukController extends Controller
 
         return DataTables::of($data)
             ->addColumn('aksi', function ($row) use ($id) {
-                $see = '<a href="' . url("/barang_masuk_detail/{$row->id}/{$id}") . '"
+                $see = '<a href="' . url("/gudang/barang_masuk_detail/{$row->id}/{$id}") . '"
                             class="btn btn-info m-1"
                             data-id="{$row->id}">
                             <i class="bi bi-database-down"></i>
@@ -247,7 +248,7 @@ class BarangMasukController extends Controller
             })
             ->addColumn('status', function ($row) use ($id) {
                 if ($row->status == 2) {
-                    return '<span class="badge bg-success p-2">DITANDATANGANI KOMERSIAL</span>';
+                    return '<span class="badge bg-success p-2">DITANDATANGANI PENGADAAN</span>';
                 } else {
                     return '<span class="badge bg-secondary p-2">BELUM DITANDATANGANI</span>';
                 }
@@ -303,22 +304,19 @@ class BarangMasukController extends Controller
             ])
             ->make(true);
     }
-    public function barang_masuk_dt3(Request $request, $id)
+    public function barang_masuk_dt3($id)
     {
         // dd($request->all());
-        $start = Carbon::parse($request->start_date)->format('Y-m-d');
-        $end = Carbon::parse($request->end_date)->format('Y-m-d');
         // dd($start, $end);
         $user = Auth::user();
         $data = BarangMasuk::where('status', 3)
             ->where('id_proyek', $user->id_proyek)
-            ->whereBetween('tanggal_masuk', [$start, $end])
             ->get();
         // dd($id);
 
         return DataTables::of($data)
             ->addColumn('aksi', function ($row) use ($id) {
-                $see = '<a href="' . url("/barang_masuk_komersial_detail/{$row->id}/{$id}") . '"
+                $see = '<a href="' . url("/komersial/barang_masuk_komersial_detail/{$row->id}/{$id}") . '"
                             class="btn btn-info m-1"
                             data-id="{$row->id}">
                             <i class="bi bi-database-down"></i>
@@ -327,18 +325,18 @@ class BarangMasukController extends Controller
             })
             ->addColumn('status', function ($row) use ($id) {
                 if ($row->status == 3) {
-                    return '<span class="badge bg-success p-2">DITANDATANGANI KEUANGAN</span>';
+                    return '<span class="badge bg-success p-2">DITANDATANGANI KOMERSIAL</span>';
                 } else {
                     return '<span class="badge bg-secondary p-2">BELUM DITANDATANGANI</span>';
                 }
             })
             ->addColumn('ttd_karyawan', function ($row) {
 
-                if (!$row->ttd_karyawan) {
+                if (!$row->ttd_atasan3) {
                     return '-';
                 }
 
-                $signature = asset('storage/signatures/' . basename($row->ttd_karyawan));
+                $signature = asset('storage/signatures/' . basename($row->ttd_atasan3));
 
                 return '<img src="' . $signature . '"
                         style="
@@ -375,11 +373,91 @@ class BarangMasukController extends Controller
             })
 
             ->rawColumns([
-                'aksi',
                 'status',
+                'aksi',
                 'ttd_karyawan',
                 'ttd_atasan3',
                 'waktu_atasan3',
+            ])
+            ->make(true);
+    }
+    public function barang_masuk_dt4(Request $request, $id)
+    {
+        // dd($request->all());
+        $start = Carbon::parse($request->start_date)->format('Y-m-d');
+        $end = Carbon::parse($request->end_date)->format('Y-m-d');
+        // dd($start, $end);
+        $user = Auth::user();
+        $data = BarangMasuk::where('status', 4)
+            ->where('id_proyek', $user->id_proyek)
+            ->whereBetween('tanggal_masuk', [$start, $end])
+            ->get();
+        // dd($id);
+
+        return DataTables::of($data)
+            ->addColumn('aksi', function ($row) use ($id) {
+                $see = '<a href="' . url("/pengadaan/barang_masuk_pengadaan_detail/{$row->id}/{$id}") . '"
+                            class="btn btn-info m-1"
+                            data-id="{$row->id}">
+                            <i class="bi bi-database-down"></i>
+                        </a>';
+                return $see;
+            })
+            ->addColumn('status', function ($row) use ($id) {
+                if ($row->status == 4) {
+                    return '<span class="badge bg-success p-2">DITANDATANGANI KEUANGAN</span>';
+                } else {
+                    return '<span class="badge bg-secondary p-2">BELUM DITANDATANGANI</span>';
+                }
+            })
+            ->addColumn('ttd_karyawan', function ($row) {
+
+                if (!$row->ttd_karyawan) {
+                    return '-';
+                }
+
+                $signature = asset('storage/signatures/' . basename($row->ttd_karyawan));
+
+                return '<img src="' . $signature . '"
+                        style="
+                            max-width: 120px;
+                            max-height: 60px;
+                            width: auto;
+                            height: auto;
+                            object-fit: contain;
+                            display: block;
+                            margin: auto;
+                        ">';
+            })->addColumn('ttd_atasan4', function ($row) {
+
+                if (!$row->ttd_atasan4) {
+                    return '-';
+                }
+
+                $signature = asset('storage/signatures/' . basename($row->ttd_atasan4));
+
+                return '<img src="' . $signature . '"
+                        style="
+                            max-width: 120px;
+                            max-height: 60px;
+                            width: auto;
+                            height: auto;
+                            object-fit: contain;
+                            display: block;
+                            margin: auto;
+                        ">';
+            })
+            ->addColumn('waktu_atasan4', function ($row) use ($id) {
+                $waktu_atasan4 = Carbon::parse($row->waktu_atasan4)->format('d-m-Y H:i:s');
+                return $waktu_atasan4;
+            })
+
+            ->rawColumns([
+                'aksi',
+                'status',
+                'ttd_karyawan',
+                'ttd_atasan4',
+                'waktu_atasan4',
             ])
             ->make(true);
     }
@@ -391,7 +469,6 @@ class BarangMasukController extends Controller
             $rules = [
                 'id_bapb_update' => 'required|exists:barang_masuk,id',
                 'no_bapb' => 'required',
-                'tanggal_masuk' => 'required',
                 'menu_id' => 'required|uuid|exists:master_menu,id',
 
             ];
@@ -469,5 +546,4 @@ class BarangMasukController extends Controller
             return $e->getMessage();
         }
     }
-
 }

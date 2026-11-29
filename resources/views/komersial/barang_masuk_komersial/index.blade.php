@@ -7,8 +7,8 @@
         <div class="shadow mb-2 p-3 table-responsive bg-white">
             <ul class="nav nav-tabs" id="myTab" role="tablist">
                 <li class="nav-item">
-                    <button class="nav-link active" id="gudang-tab" data-bs-toggle="tab" data-bs-target="#home"
-                        type="button" role="tab" aria-controls="home" aria-selected="true">Gudang</button>
+                    <button class="nav-link active" id="pengadaan-tab" data-bs-toggle="tab" data-bs-target="#home"
+                        type="button" role="tab" aria-controls="home" aria-selected="true">Pengadaan</button>
                 </li>
                 <li class="nav-item">
                     <button class="nav-link" id="komersial-tab" data-bs-toggle="tab" data-bs-target="#komersial"
@@ -22,7 +22,8 @@
 
             <!-- Tab panes -->
             <div class="tab-content">
-                <div class="tab-pane active" id="home" role="tabpanel" aria-labelledby="gudang-tab" tabindex="0">
+                <div class="tab-pane active" id="home" role="tabpanel" aria-labelledby="pengadaan-tab"
+                    tabindex="0">
                     <table id="tabel_barang_masuk" class="table" style="font-size: small;">
                         <thead>
                             <tr>
@@ -30,9 +31,9 @@
                                 <th>No. BAPB</th>
                                 <th>TANGGAL MASUK</th>
                                 <th>NAMA SUPPLIER</th>
-                                <th>PENGINPUT / PENGEDIT</th>
+                                <th>GUDANG</th>
+                                <th>PENGADAAN</th>
                                 <th>STATUS</th>
-                                <th>TANDA TANGAN</th>
                                 <th>AKSI</th>
                             </tr>
                         </thead>
@@ -49,10 +50,10 @@
                                     <th>No. BAPB</th>
                                     <th>TANGGAL MASUK</th>
                                     <th>NAMA SUPPLIER</th>
-                                    <th>PENGINPUT / PENGEDIT</th>
-                                    <th>TTD GUDANG</th>
+                                    <th>GUDANG</th>
+                                    <th>NAMA PENGADAAN</th>
                                     <th>STATUS</th>
-                                    <th>NAMA KOMERSIAL</th>
+                                    <th>KOMERSIAL</th>
                                     <th>TTD KOMERSIAL</th>
                                     <th>DSISETUJUI PADA</th>
                                     <th>AKSI</th>
@@ -122,7 +123,7 @@
                                         <th>TANGGAL MASUK</th>
                                         <th>NAMA SUPPLIER</th>
                                         <th>GUDANG</th>
-                                        <th>KOMERSIAL</th>
+                                        <th>PENGADAAN</th>
                                         <th>STATUS</th>
                                         <th>KEUANGAN</th>
                                         <th>TTD KEUANGAN</th>
@@ -153,12 +154,12 @@
 <script src="https://cdn.datatables.net/2.3.4/js/dataTables.min.js"></script>
 <script>
     $(document).ready(function() {
-        $('#tabel_barang_masuk').DataTable({
+        const table = $('#tabel_barang_masuk').DataTable({
             processing: true,
             responsive: true,
             serverSide: true,
             ajax: {
-                url: "{{ url('/barang_masuk_komersial_dt/') }}" + '/' + "{{ $menu_id }}",
+                url: "{{ url('/komersial/barang_masuk_komersial_dt/') }}" + '/' + "{{ $menu_id }}",
                 type: "GET"
             },
             columns: [{
@@ -187,12 +188,12 @@
                     name: "nama_karyawan"
                 },
                 {
-                    data: "status",
-                    name: "status"
+                    data: "nama_atasan2",
+                    name: "nama_atasan2"
                 },
                 {
-                    data: "ttd_karyawan",
-                    name: "ttd_karyawan"
+                    data: "status",
+                    name: "status"
                 },
                 {
                     data: "aksi",
@@ -205,7 +206,7 @@
                 [1, 'asc']
             ],
         });
-        $('#gudang-tab').on('click', function() {
+        $('#pengadaan-tab').on('click', function() {
             table.ajax.reload(null, false);
         });
         const table2 = $('#tabel_komersial').DataTable({
@@ -214,7 +215,7 @@
             serverSide: true,
 
             ajax: {
-                url: "{{ url('/barang_masuk_komersial_dt2/') }}" + '/' + "{{ $menu_id }}",
+                url: "{{ url('/komersial/barang_masuk_komersial_dt2/') }}" + '/' + "{{ $menu_id }}",
                 type: "GET"
             },
             columns: [{
@@ -243,24 +244,24 @@
                     name: "nama_karyawan"
                 },
                 {
-                    data: "ttd_karyawan",
-                    name: "ttd_karyawan"
+                    data: "nama_atasan2",
+                    name: "nama_atasan2"
                 },
                 {
                     data: "status",
                     name: "status"
                 },
                 {
-                    data: "nama_atasan2",
-                    name: "nama_atasan2"
+                    data: "nama_atasan3",
+                    name: "nama_atasan3"
                 },
                 {
-                    data: "ttd_atasan2",
-                    name: "ttd_atasan2"
+                    data: "ttd_atasan3",
+                    name: "ttd_atasan3"
                 },
                 {
-                    data: "waktu_atasan2",
-                    name: "waktu_atasan2"
+                    data: "waktu_atasan3",
+                    name: "waktu_atasan3"
                 },
                 {
                     data: "aksi",
@@ -323,7 +324,7 @@
             serverSide: true,
 
             ajax: {
-                url: "{{ url('/barang_masuk_keuangan_dt2/') }}" + '/' + "{{ $menu_id }}",
+                url: "{{ url('/komersial/barang_masuk_komersial_dt3/') }}" + '/' + "{{ $menu_id }}",
                 data: function(d) {
                     d.start_date = $('#start_date').val();
                     d.end_date = $('#end_date').val();
@@ -363,16 +364,16 @@
                     name: "status"
                 },
                 {
-                    data: "nama_atasan3",
-                    name: "nama_atasan3"
+                    data: "nama_atasan4",
+                    name: "nama_atasan4"
                 },
                 {
-                    data: "ttd_atasan3",
-                    name: "ttd_atasan3"
+                    data: "ttd_atasan4",
+                    name: "ttd_atasan4"
                 },
                 {
-                    data: "waktu_atasan3",
-                    name: "waktu_atasan3"
+                    data: "waktu_atasan4",
+                    name: "waktu_atasan4"
                 },
             ],
             order: [

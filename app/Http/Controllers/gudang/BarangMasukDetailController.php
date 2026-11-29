@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\gudang;
 
+use App\Http\Controllers\Controller;
 use App\Models\Area;
 use App\Models\Barang;
 use App\Models\BarangKategori;
@@ -373,7 +374,6 @@ class BarangMasukDetailController extends Controller
             $rules = [
                 'menu_id' => 'required',
                 'id_barang_masuk_detail' => 'required|exists:barang_masuk_detail,id',
-                'tanggal_masuk' => 'required',
                 'surat_jalan' => 'required',
                 'jumlah' => 'required',
                 'keterangan' => 'required',
@@ -382,7 +382,6 @@ class BarangMasukDetailController extends Controller
 
             $messages = [
                 'menu_id.required' => 'Menu wajib diisi',
-                'tanggal_masuk.required' => 'Tanggal masuk wajib diisi',
                 'surat_jalan.required' => 'Surat jalan wajib diisi',
                 'jumlah.required' => 'Jumlah barang wajib diisi',
                 'keterangan.required' => 'Keterangan wajib diisi',

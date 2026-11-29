@@ -245,7 +245,6 @@
     </div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <!-- DataTables CSS -->
 <link rel="stylesheet" href="https://cdn.datatables.net/2.3.4/css/dataTables.dataTables.min.css">
 
@@ -342,7 +341,7 @@
             serverSide: true,
             scrollX: true,
             ajax: {
-                url: "{{ url('/barang_masuk_komersial_detail_dt') }}" + '/' + '{{ $id_bapb }}',
+                url: "{{ url('/komersial/barang_masuk_komersial_detail_dt') }}" + '/' + '{{ $id_bapb }}',
                 type: "GET"
             },
             columns: [{
@@ -425,7 +424,7 @@
             const formData = new FormData($('#form_update_barang')[0]);
 
             $.ajax({
-                url: "{{ url('/barang_masuk_komersial_detail_update') }}",
+                url: "{{ url('/komersial/barang_masuk_komersial_detail_update') }}",
                 type: "POST",
                 data: formData,
                 dataType: 'json',
@@ -492,7 +491,7 @@
             );
 
             $.ajax({
-                url: "{{ url('/barang_masuk_komersial_detail/selesai_ttd') }}",
+                url: "{{ url('/komersial/barang_masuk_komersial_detail/selesai_ttd') }}",
                 type: "POST",
                 data: $('#form_tambah_barang_masuk').serialize(),
                 dataType: 'json',
@@ -517,7 +516,7 @@
                     }).then(() => {
                         table.ajax.reload(() => {
                             window.location.href =
-                                "{{ url('/barang_masuk_komersial') }}/" +
+                                "{{ url('/komersial/barang_masuk_komersial') }}/" +
                                 "{{ $menu_id }}";
                         });
                     });

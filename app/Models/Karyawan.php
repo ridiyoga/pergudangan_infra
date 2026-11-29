@@ -23,6 +23,7 @@ class Karyawan extends Model
         'email',
         'id_jabatan',
         'nama_jabatan',
+        'level',
         'is_active',
         'id_area',
         'nama_area',

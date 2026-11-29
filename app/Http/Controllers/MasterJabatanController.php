@@ -30,10 +30,12 @@ class MasterJabatanController extends Controller
         try {
             $rules = [
                 'nama_jabatan' => 'required',
+                'level' => 'required',
 
             ];
             $messages = [
                 'nama_jabatan.required' => 'Nama Jabatan wajib diisi',
+                'level.required' => 'Level wajib diisi',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -46,6 +48,7 @@ class MasterJabatanController extends Controller
             Jabatan::create([
                 'id' => Uuid::uuid4(),
                 'nama_jabatan' => $request->nama_jabatan,
+                'level' => $request->level,
                 'created_at' => now(),
             ]);
 
@@ -67,6 +70,7 @@ class MasterJabatanController extends Controller
                 $action = '
                             <button class="btn btn-warning m-1" id="btn_update_datatable"
                                 data-id="' . $row->id . '"
+                                data-level="' . $row->level . '"
                                 data-nama_jabatan="' . $row->nama_jabatan . '">
                                 <i class="bi bi-pencil"></i></button>';
                 $btn = $action . '<button id="btn_delete_datatable" class="btn btn-danger m-1" data-id="' . $row->id . '"><i class="bi bi-trash"></i></button>';
@@ -112,10 +116,12 @@ class MasterJabatanController extends Controller
         try {
             $rules = [
                 'nama_jabatan' => 'required',
+                'level' => 'required',
 
             ];
             $messages = [
                 'nama_jabatan.required' => 'Nama Jabatan wajib diisi',
+                'level.required' => 'Level wajib diisi',
             ];
             $validator = Validator::make($request->all(), $rules, $messages);
             if ($validator->fails()) {
@@ -127,6 +133,7 @@ class MasterJabatanController extends Controller
 
             Jabatan::where('id', $request->id_jabatan_update)->update([
                 'nama_jabatan' => $request->nama_jabatan,
+                'level' => $request->level,
                 'updated_at' => now(),
             ]);
 

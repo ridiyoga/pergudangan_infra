@@ -38,7 +38,7 @@ class LaporanGudangController extends Controller
         $end = Carbon::parse($request->end_date)->endOfDay();
 
         $user = Auth::user();
-        $data = BarangMasuk::where('status', 3)
+        $data = BarangMasuk::where('status', 4)
             ->where('id_proyek', $user->id_proyek)
             ->whereBetween('created_at', array($start, $end))
             ->get();
@@ -46,7 +46,7 @@ class LaporanGudangController extends Controller
 
         return DataTables::of($data)
             ->addColumn('aksi', function ($row) use ($id) {
-                $see = '<a href="' . url("/barang_masuk_detail/{$row->id}/{$id}") . '"
+                $see = '<a href="' . url("/gudang/barang_masuk_detail/{$row->id}/{$id}") . '"
                             class="btn btn-info m-1"
                             data-id="{$row->id}">
                             <i class="bi bi-database-down"></i>
@@ -58,7 +58,7 @@ class LaporanGudangController extends Controller
                 return $update;
             })
             ->addColumn('status', function ($row) use ($id) {
-                if ($row->status == 3) {
+                if ($row->status == 4) {
                     return '<span class="badge bg-success p-2">DITANDATANGANI KEUANGAN</span>';
                 } else {
                     return '<span class="badge bg-secondary p-2">BELUM DITANDATANGANI</span>';
