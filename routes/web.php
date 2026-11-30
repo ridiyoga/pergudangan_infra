@@ -11,8 +11,11 @@ use App\Http\Controllers\keuangan\BarangMasukKeuanganController;
 use App\Http\Controllers\komersial\BarangMasukKomersialController;
 use App\Http\Controllers\pengadaan\BarangMasukPengadaanController;
 use App\Http\Controllers\BarangSupplierController;
+use App\Http\Controllers\gudang\BarangKeluarController;
+use App\Http\Controllers\gudang\BarangKeluarDetailController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\KaryawanController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\MasterAreaController;
 use App\Http\Controllers\MasterHakAksesController;
@@ -158,6 +161,26 @@ Route::middleware('auth')->group(function () {
     Route::post('/keuangan/barang_masuk_keuangan_detail/selesai_ttd', [BarangMasukDetailKeuanganController::class, 'selesai_ttd'])->name('barang_masuk_keuangan_selesai');
     Route::get('/keuangan/barang_masuk_keuangan_detail_dt/{id}', [BarangMasukDetailKeuanganController::class, 'barang_masuk_keuangan_detail_dt'])->name('barang_masuk_keuangan_detail_dt');
     Route::post('/keuangan/barang_masuk_keuangan_detail_update', [BarangMasukDetailKeuanganController::class, 'update'])->name('barang_masuk_keuangan_detail_update');
+
+    // Barang Keluar
+    Route::get('/gudang/barang_keluar/{menu_id}', [BarangKeluarController::class, 'index'])->name('barang_keluar');
+    Route::post('/gudang/barang_keluar_create', [BarangKeluarController::class, 'create'])->name('barang_keluar_create');
+    Route::get('/gudang/barang_keluar_dt/{id}', [BarangKeluarController::class, 'barang_keluar_dt'])->name('barang_keluar_dt');
+    Route::get('/gudang/barang_keluar_riwayat_dt/{id}', [BarangKeluarController::class, 'barang_keluar_riwayat_dt'])->name('barang_keluar_riwayat_dt');
+    Route::post('/gudang/barang_keluar_update', [BarangKeluarController::class, 'update'])->name('barang_keluar_update');
+    Route::get('/gudang/gudang_cetak_pdf/{id}', [BarangKeluarController::class, 'gudang_cetak_pdf'])->name('gudang_cetak_pdf');
+
+    // Barang Keluar Detail
+    Route::get('/gudang/barang_keluar_detail/get_barang/{id_kategori}', [BarangKeluarDetailController::class, 'get_barang'])->name('get_barang');
+    Route::get('/gudang/barang_keluar_detail/{id}/{menu_id}', [BarangKeluarDetailController::class, 'index'])->name('barang_keluar_detail');
+    Route::post('/gudang/barang_keluar_detail/selesai_ttd', [BarangKeluarDetailController::class, 'selesai_ttd'])->name('barang_keluar_selesai');
+    Route::post('/gudang/barang_keluar_detail_create', [BarangKeluarDetailController::class, 'create'])->name('barang_keluar_detail_create');
+    Route::get('/gudang/barang_keluar_detail_dt/{id}', [BarangKeluarDetailController::class, 'barang_keluar_detail_dt'])->name('barang_keluar_detail_dt');
+    Route::post('/gudang/barang_keluar_detail_delete', [BarangKeluarDetailController::class, 'delete'])->name('barang_keluar_detail_delete');
+    Route::post('/gudang/barang_keluar_detail_update', [BarangKeluarDetailController::class, 'update'])->name('barang_keluar_detail_update');
+
+    // Barang Keluar
+    Route::get('/laporan/cut_off/{menu_id}', [LaporanController::class, 'cut_off'])->name('laporan_cut_off');
 
 
     // Route::get('/laporan_gudang_masuk/{menu_id}', [BarangMasukKeuanganController::class, 'index'])->name('laporan_gudang_masuk');
