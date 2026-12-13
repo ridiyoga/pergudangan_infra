@@ -6,20 +6,34 @@
     <div class="my-3">
         <div class="shadow mb-2 p-3 table-responsive bg-white">
             <div class="my-3">
-                <div class="row gy-4 align-items-end my-3">
-                    <div class="col-lg-6 col-md-6col-sm-12">
-                        <div class="form-floating form-floating-outline">
-                            <button type="button" id="reportrange" class="btn btn-outline-secondary w-100"
-                                style="white-space: nowrap;">
-                                <span class="fw-bold">FILTER&nbsp;DATE&nbsp;:&nbsp;</span>
-                                <span class="date_daterange"></span>
-                            </button>
-                            <input type="date" id="start_date" name="start_date" hidden value="">
-                            <input type="date" id="end_date" name="end_date" hidden value="">
-                        </div>
+                <div class="row g-3 align-items-end my-3">
+                    <div class="col-lg-3 col-md-6">
+                        <label for="id_kategori_add" class="form-label">Kategori</label>
+                        <select class="form-select" id="id_kategori_add" name="id_kategori">
+                            <option value=""></option>
+                            @foreach ($kategori as $kk)
+                                <option value="{{ $kk->id }}">{{ $kk->nama_kategori }}</option>
+                            @endforeach
+                        </select>
                     </div>
 
-                    <div class="col-lg-2 col-md-12 col-sm-12 d-flex justify-content-end">
+                    <div class="col-lg-3 col-md-6">
+                        <label for="id_barang_add" class="form-label">Nama Barang</label>
+                        <select class="form-select" id="id_barang_add" name="id_barang">
+                            <option value=""></option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-4 col-md-8">
+                        <label for="reportrange" class="form-label">Rentang Tanggal</label>
+                        <button type="button" id="reportrange" class="btn btn-outline-secondary w-100 text-nowrap">
+                            <span class="date_daterange"></span>
+                        </button>
+                        <input type="date" id="start_date" name="start_date" hidden value="">
+                        <input type="date" id="end_date" name="end_date" hidden value="">
+                    </div>
+
+                    <div class="col-lg-2 col-md-4">
                         <button type="button" class="btn btn-info w-100" id="btn_filter">
                             <i class="mdi mdi-filter-outline"></i>&nbsp;Filter
                         </button>
@@ -51,26 +65,165 @@
                 </div>
             </div>
         </div>
-        <div id="table_pengadaan_div">
-            <h3 class="h3 mb-0 py-3">Barang Keluar</h3>
+        <div id="table_cut_off_div">
+            <h3 class="h3 mb-0 py-3">Barang Masuk</h3>
             <div class="shadow mb-2 p-3 table-responsive bg-white">
                 <div class="my-3">
-                    <table id="tabel_riwayat" class="table" style="font-size: small;">
+                    <table id="tabel_masuk" class="table" style="font-size: small;">
                         <thead>
                             <tr>
                                 <th>NO.</th>
-                                <th>No. BPM</th>
-                                <th>TANGGAL KELUAR</th>
+                                <th>NAMA BARANG</th>
+                                <th>KODE BARANG</th>
+                                <th>NO. BAPB</th>
+                                <th>TANGGAL MASUK</th>
+                                <th>KETERANGAN</th>
                                 <th>PENGINPUT / PENGEDIT</th>
-                                <th>STATUS</th>
-                                <th>TANDA TANGAN</th>
+                                <th>SATUAN</th>
+                                <th>JUMLAH BARANG</th>
                             </tr>
                         </thead>
                         <tbody>
                         </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="8" class="text-end">TOTAL</th>
+                                <th id="total_masuk" class="text-end">0</th>
+                                <th colspan="6"></th>
+                            </tr>
+                        </tfoot>
                     </table>
                 </div>
             </div>
+            <h3 class="h3 mb-0 py-3">Barang Keluar</h3>
+            <div class="shadow mb-2 p-3 table-responsive bg-white">
+                <div class="my-3">
+                    <table id="tabel_keluar" class="table" style="font-size: small;">
+                        <thead>
+                            <tr>
+                                <th>NO.</th>
+                                <th>NAMA BARANG</th>
+                                <th>KODE BARANG</th>
+                                <th>NO. BPM</th>
+                                <th>TANGGAL KELUAR</th>
+                                <th>KETERANGAN</th>
+                                <th>PENGINPUT / PENGEDIT</th>
+                                <th>SATUAN</th>
+                                <th>JUMLAH BARANG</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="8" class="text-end">TOTAL</th>
+                                <th id="total_keluar" class="text-end">0</th>
+                                <th colspan="6"></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+            <h3 class="h3 mb-0 py-3">Total Periode Lalu</h3>
+            <div class="shadow mb-2 p-3 table-responsive bg-white">
+                <div class="my-3">
+                    <table id="tabel_selisih_lalu" class="table"
+                        style="font-size: small; table-layout: fixed; width: 100%;">
+                        <colgroup>
+                            <col style="width: 8%;">
+                            <col style="width: 62%;">
+                            <col style="width: 30%;">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th class="text-center">NO.</th>
+                                <th>NAMA</th>
+                                <th class="text-end">JUMLAH</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">1</td>
+                                <td>MASUK PERIODE LALU</td>
+                                <td id="masuk_periode_lalu" class="text-end text-nowrap"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">2</td>
+                                <td>KELUAR PERIODE LALU</td>
+                                <td id="keluar_periode_lalu" class="text-end text-nowrap"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">3</td>
+                                <td>SELISIH PERIODE LALU</td>
+                                <td id="selisih_periode_lalu" class="text-end text-nowrap"></td>
+                            </tr>
+                        </tbody>
+                        {{-- <tfoot>
+                            <tr>
+                                <th colspan="5" class="text-end">TOTAL</th>
+                                <th id="total_keluar" class="text-end">0</th>
+                                <th colspan="4"></th>
+                            </tr>
+                        </tfoot> --}}
+                    </table>
+                </div>
+            </div>
+            <h3 class="h3 mb-0 py-3">Total Periode Sekarang</h3>
+            <div class="shadow mb-2 p-3 table-responsive bg-white">
+                <div class="my-3">
+                    <table id="tabel_selisih_sekarang" class="table"
+                        style="font-size: small; table-layout: fixed; width: 100%;">
+                        <colgroup>
+                            <col style="width: 8%;">
+                            <col style="width: 62%;">
+                            <col style="width: 30%;">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th class="text-center">NO.</th>
+                                <th>NAMA</th>
+                                <th class="text-end">JUMLAH</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center">1</td>
+                                <td>MASUK PERIODE SEKARANG</td>
+                                <td id="masuk_periode_sekarang" class="text-end text-nowrap"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">2</td>
+                                <td>KELUAR PERIODE SEKARANG</td>
+                                <td id="keluar_periode_sekarang" class="text-end text-nowrap"></td>
+
+                            </tr>
+                            <tr>
+                                <td class="text-center">3</td>
+                                <td>SELISIH PERIODE SEKARANG</td>
+                                <td id="selisih_periode_sekarang" class="text-end text-nowrap"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">4</td>
+                                <td>SELISIH PERIODE LALU</td>
+                                <td id="selisih_periode_lalu2" class="text-end text-nowrap"></td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">5</td>
+                                <td>QTY</td>
+                                <td id="qty" class="text-end text-nowrap"></td>
+                            </tr>
+                        </tbody>
+                        {{-- <tfoot>
+                            <tr>
+                                <th colspan="5" class="text-end">TOTAL</th>
+                                <th id="total_keluar" class="text-end">0</th>
+                                <th colspan="4"></th>
+                            </tr>
+                        </tfoot> --}}
+                    </table>
+                </div>
+            </div>
+
         </div>
     </div>
 </main>
@@ -96,6 +249,77 @@
         const start = moment().subtract(29, 'days');
         const end = moment();
 
+        $('#id_kategori_add').select2({
+            width: '100%',
+            placeholder: 'Pilih Kategori',
+            allowClear: true
+        });
+        $('#id_barang_add').select2({
+            width: '100%',
+            placeholder: 'Pilih Barang',
+            allowClear: true
+        });
+
+        $('#id_kategori_add').on('change', function() {
+            showSelectLoading('#id_barang_add');
+            let id_kategori = $(this).val();
+            console.log(id_kategori);
+            let url = "{{ url('/gudang/barang_masuk_detail/get_barang') }}" + "/" + id_kategori;
+
+            $.ajax({
+                url: url,
+                method: 'GET',
+                contentType: false,
+                cache: false,
+                processData: false,
+                success: function(response) {
+                    hideSelectLoading('#id_barang_add');
+                    $('#id_barang_add').html(response);
+                    $('#id_barang_add').trigger('change.select2');
+                },
+                error: function(data) {
+                    hideSelectLoading(
+                        '#id_barang_add'
+                    ); // Memastikan indikator loading tambahan juga tertutup
+
+                    // Ambil pesan error (dengan fallback jika responseJSON/message kosong)
+                    let errorMessage = data.responseJSON && data.responseJSON.message ?
+                        data.responseJSON.message :
+                        'Terjadi kesalahan saat mengambil data.';
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: errorMessage,
+                        timer: 4200,
+                        showConfirmButton: false
+                    });
+                }
+            });
+        });
+
+        function showSelectLoading(selectId) {
+            $(selectId).prop('disabled', true)
+                .closest('.form-floating')
+                .find('.select-loader')
+                .removeClass('d-none');
+        }
+
+        function showTableLoading() {
+            $('#tableLoading').removeClass('d-none');
+        }
+
+        function hideTableLoading() {
+            $('#tableLoading').addClass('d-none');
+        }
+
+        function hideSelectLoading(selectId) {
+            $(selectId).prop('disabled', false)
+                .closest('.form-floating')
+                .find('.select-loader')
+                .addClass('d-none');
+        }
+
         function cb(start, end) {
             lstart = start.format('YYYY-MM-DD');
             lend = end.format('YYYY-MM-DD');
@@ -106,6 +330,7 @@
             // console.log(start, end);
 
         }
+
 
         $('#reportrange').daterangepicker({
             startDate: start,
@@ -122,28 +347,86 @@
         }, cb);
 
         cb(start, end);
-        $('#table_pengadaan_div').hide();
-        $('#btn_filter').click(function(e) {
+        $('#table_cut_off_div').hide();
 
-            $('#table_pengadaan_div').show();
+        $('#btn_filter').click(function(e) {
+            const id_barang = $('#id_barang_add').val() || '';
+            const start_date = $('#start_date').val() || '';
+            const end_date = $('#end_date').val() || '';
+
+            if (!id_barang) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Perhatian',
+                    text: 'Nama barang wajib diisi.'
+                });
+                return;
+            }
+
+            $('#table_cut_off_div').show();
             $('#content_null').empty();
             table1.ajax.reload(null, true);
+            table2.ajax.reload(null, true);
+            $.ajax({
+                url: "{{ url('/laporan/transaksi_lalu/') }}" + '/' +
+                    "{{ $menu_id }}",
+                data: {
+                    start_date: start_date,
+                    end_date: end_date,
+                    id_barang: id_barang
+                },
+                method: 'GET',
+                cache: false,
+                success: function(response) {
+                    $('#masuk_periode_lalu').html(response.data.masuk_periode_lalu);
+                    $('#keluar_periode_lalu').html(response.data.keluar_periode_lalu);
+                    $('#selisih_periode_lalu').html(response.data.selisih_periode_lalu);
+
+
+                    $('#masuk_periode_sekarang').html(response.data.masuk_periode_sekarang);
+                    $('#keluar_periode_sekarang').html(response.data
+                        .keluar_periode_sekarang);
+                    $('#selisih_periode_sekarang').html(response.data
+                        .selisih_periode_sekarang);
+                    $('#selisih_periode_lalu2').html(response.data.selisih_periode_lalu);
+                    $('#qty').html(response.data.qty);
+
+                },
+                error: function(data) {
+                    // Memastikan indikator loading tambahan juga tertutup
+
+                    // Ambil pesan error (dengan fallback jika responseJSON/message kosong)
+                    let errorMessage = data.responseJSON && data.responseJSON.message ?
+                        data.responseJSON.message :
+                        'Terjadi kesalahan saat mengambil data.';
+
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Gagal',
+                        text: errorMessage,
+                        timer: 4200,
+                        showConfirmButton: false
+                    });
+                }
+            });
+
 
 
         });
-        var start_date = $('#start_date').val() || '';
-        var end_date = $('#end_date').val() || '';
-        const table1 = $('#tabel_riwayat').DataTable({
+
+        const table1 = $('#tabel_keluar').DataTable({
             processing: true,
             responsive: true,
             serverSide: true,
             paginate: false,
+            deferLoading: 0,
 
             ajax: {
-                url: "{{ url('/gudang/barang_keluar_riwayat_dt/') }}" + '/' + "{{ $menu_id }}",
+                url: "{{ url('/laporan/barang_keluar_detail_dt/') }}" + '/' + "{{ $menu_id }}",
                 data: function(d) {
                     d.start_date = $('#start_date').val();
                     d.end_date = $('#end_date').val();
+                    d.id_barang = $('#id_barang_add').val() || '';
                 }
             },
             columns: [{
@@ -156,6 +439,14 @@
                     }
                 },
                 {
+                    data: "nama_barang",
+                    name: "nama_barang"
+                },
+                {
+                    data: "kode_barang",
+                    name: "kode_barang"
+                },
+                {
                     data: "no_bpm",
                     name: "no_bpm"
                 },
@@ -164,21 +455,107 @@
                     name: "tanggal_keluar"
                 },
                 {
+                    data: "keterangan",
+                    name: "keterangan"
+                },
+                {
                     data: "nama_karyawan",
                     name: "nama_karyawan"
                 },
                 {
-                    data: "status",
-                    name: "status"
+                    data: "satuan",
+                    name: "satuan"
                 },
                 {
-                    data: "ttd_karyawan",
-                    name: "ttd_karyawan"
-                }
+                    data: "jumlah",
+                    name: "jumlah",
+                    className: "text-end"
+                },
             ],
             order: [
                 [1, 'asc']
             ],
+            drawCallback: function(settings) {
+                let response = settings.json;
+
+                if (response && response.total_keluar !== undefined) {
+                    $('#total_keluar')
+                        .html(response.total_keluar)
+                        .addClass('text-end');
+                }
+            }
+        });
+
+        const table2 = $('#tabel_masuk').DataTable({
+            processing: true,
+            responsive: true,
+            serverSide: true,
+            paginate: false,
+
+            ajax: {
+                url: "{{ url('/laporan/barang_masuk_detail_dt/') }}" + '/' + "{{ $menu_id }}",
+                data: function(d) {
+                    d.start_date = $('#start_date').val();
+                    d.end_date = $('#end_date').val();
+                    d.id_barang = $('#id_barang_add').val() || '';
+
+                }
+            },
+            columns: [{
+                    data: "id",
+                    name: "id",
+                    orderable: false,
+                    searchable: false,
+                    render: function(data, type, row, meta) {
+                        return meta.row + meta.settings._iDisplayStart + 1;
+                    }
+                },
+                {
+                    data: "nama_barang",
+                    name: "nama_barang"
+                },
+                {
+                    data: "kode_barang",
+                    name: "kode_barang"
+                },
+                {
+                    data: "no_bapb",
+                    name: "no_bapb"
+                },
+                {
+                    data: "tanggal_masuk",
+                    name: "tanggal_masuk"
+                },
+                {
+                    data: "keterangan",
+                    name: "keterangan"
+                },
+                {
+                    data: "nama_karyawan",
+                    name: "nama_karyawan"
+                },
+                {
+                    data: "satuan",
+                    name: "satuan"
+                },
+                {
+                    data: "jumlah",
+                    name: "jumlah",
+                    className: "text-end"
+                },
+            ],
+            order: [
+                [1, 'asc']
+            ],
+            drawCallback: function(settings) {
+                let response = settings.json;
+
+                if (response && response.total_masuk !== undefined) {
+                    $('#total_masuk')
+                        .html(response.total_masuk)
+                        .addClass('text-end');
+                }
+            }
         });
 
     });

@@ -72,6 +72,10 @@ class BarangMasukDetailKomersialController extends Controller
                 $tgl = Carbon::parse($row->tanggal_masuk)->format('d-m-Y');
                 return $tgl;
             })
+            ->addColumn('jumlah', function ($row) {
+                $jumlah = rtrim(rtrim(number_format($row->jumlah ?? 0, 3, ',', '.'), '0'), ',');
+                return $jumlah;
+            })
             ->addColumn('aksi', function ($row) {
                 if ($row->status == 1 || $row->status == 2) {
                     $action = '

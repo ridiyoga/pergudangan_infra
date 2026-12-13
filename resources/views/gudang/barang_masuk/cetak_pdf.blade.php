@@ -197,7 +197,7 @@
                         </td>
 
                         <td class="border border-2 border-secondary text-center">
-                            <small>{{ str_replace('.', ',', $item->jumlah ?? 0) }}</small>
+                            <small>{{ rtrim(rtrim(number_format($item->jumlah ?? 0, 3, ',', '.'), '0'), ',') }}</small>
                         </td>
 
                         <td class="border border-2 border-secondary text-center">

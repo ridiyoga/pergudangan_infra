@@ -168,7 +168,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/gudang/barang_keluar_dt/{id}', [BarangKeluarController::class, 'barang_keluar_dt'])->name('barang_keluar_dt');
     Route::get('/gudang/barang_keluar_riwayat_dt/{id}', [BarangKeluarController::class, 'barang_keluar_riwayat_dt'])->name('barang_keluar_riwayat_dt');
     Route::post('/gudang/barang_keluar_update', [BarangKeluarController::class, 'update'])->name('barang_keluar_update');
-    Route::get('/gudang/gudang_cetak_pdf/{id}', [BarangKeluarController::class, 'gudang_cetak_pdf'])->name('gudang_cetak_pdf');
 
     // Barang Keluar Detail
     Route::get('/gudang/barang_keluar_detail/get_barang/{id_kategori}', [BarangKeluarDetailController::class, 'get_barang'])->name('get_barang');
@@ -181,6 +180,10 @@ Route::middleware('auth')->group(function () {
 
     // Barang Keluar
     Route::get('/laporan/cut_off/{menu_id}', [LaporanController::class, 'cut_off'])->name('laporan_cut_off');
+    Route::get('/laporan/barang_keluar_detail_dt/{id}', [LaporanController::class, 'barang_keluar_detail_dt'])->name('barang_keluar_detail_dt');
+    Route::get('/laporan/barang_masuk_detail_dt/{id}', [LaporanController::class, 'barang_masuk_detail_dt'])->name('barang_masuk_detail_dt');
+    Route::get('/laporan/transaksi_lalu/{id}', [LaporanController::class, 'transaksi_lalu'])->name('transaksi_lalu');
+
 
 
     // Route::get('/laporan_gudang_masuk/{menu_id}', [BarangMasukKeuanganController::class, 'index'])->name('laporan_gudang_masuk');

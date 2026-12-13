@@ -172,6 +172,10 @@ class BarangMasukDetailController extends Controller
                 $tgl = Carbon::parse($row->tanggal_masuk)->format('d-m-Y');
                 return $tgl;
             })
+            ->addColumn('jumlah', function ($row) {
+                $jumlah = rtrim(rtrim(number_format($row->jumlah ?? 0, 3, ',', '.'), '0'), ',');
+                return $jumlah;
+            })
             ->addColumn('aksi', function ($row) {
                 $action = '
                             <button class="btn btn-warning m-1" id="btn_update_datatable"
