@@ -66,6 +66,10 @@
             </div>
         </div>
         <div id="table_cut_off_div">
+            <div class="shadow mb-2 p-3 table-responsive bg-white">
+                <div id="button_excel"></div>
+
+            </div>
             <h3 class="h3 mb-0 py-3">Barang Masuk</h3>
             <div class="shadow mb-2 p-3 table-responsive bg-white">
                 <div class="my-3">
@@ -209,7 +213,7 @@
                             </tr>
                             <tr>
                                 <td class="text-center">5</td>
-                                <td>QTY</td>
+                                <td>TOTAL STOK</td>
                                 <td id="qty" class="text-end text-nowrap"></td>
                             </tr>
                         </tbody>
@@ -245,7 +249,7 @@
     });
     $(document).ready(function() {
         // Filter table
-
+        const menu_id = '{{ $menu_id }}'
         const start = moment().subtract(29, 'days');
         const end = moment();
 
@@ -390,6 +394,12 @@
                         .selisih_periode_sekarang);
                     $('#selisih_periode_lalu2').html(response.data.selisih_periode_lalu);
                     $('#qty').html(response.data.qty);
+                    $('#button_excel').html(`
+                        <a href="{{ url('/laporan/cut_off_excel') }}/${start_date}/${end_date}/${id_barang}/${menu_id}"
+                        class="btn btn-success m-1">
+                            <i class="bi bi-file-earmark-excel-fill"></i> Excel
+                        </a>
+                    `);
 
                 },
                 error: function(data) {
@@ -418,7 +428,7 @@
             processing: true,
             responsive: true,
             serverSide: true,
-            paginate: false,
+            paging: false,
             deferLoading: 0,
 
             ajax: {
@@ -490,7 +500,7 @@
             processing: true,
             responsive: true,
             serverSide: true,
-            paginate: false,
+            paging: false,
 
             ajax: {
                 url: "{{ url('/laporan/barang_masuk_detail_dt/') }}" + '/' + "{{ $menu_id }}",

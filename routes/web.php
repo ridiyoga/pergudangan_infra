@@ -180,6 +180,7 @@ Route::middleware('auth')->group(function () {
 
     // Barang Keluar
     Route::get('/laporan/cut_off/{menu_id}', [LaporanController::class, 'cut_off'])->name('laporan_cut_off');
+    Route::get('/laporan/cut_off_excel/{start_date}/{end_date}/{id_barang}/{menu_id}', [LaporanController::class, 'cut_off_excel'])->name('laporan_cut_off_excel');
     Route::get('/laporan/barang_keluar_detail_dt/{id}', [LaporanController::class, 'barang_keluar_detail_dt'])->name('barang_keluar_detail_dt');
     Route::get('/laporan/barang_masuk_detail_dt/{id}', [LaporanController::class, 'barang_masuk_detail_dt'])->name('barang_masuk_detail_dt');
     Route::get('/laporan/transaksi_lalu/{id}', [LaporanController::class, 'transaksi_lalu'])->name('transaksi_lalu');

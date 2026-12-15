@@ -58,12 +58,11 @@ class LaporanController extends Controller
     {
 
         $user = Auth::user();
-        // dd($request->start_date, $request->end_date);
         $data = BarangKeluarDetail::whereBetween('tanggal_keluar', [$request->start_date, $request->end_date])
             // ->where('id_proyek', $user->id_proyek)
             ->where('id_barang', $request->id_barang)
             ->get();
-        $total_keluar = rtrim(rtrim(number_format($data->sum('jumlah') ?? 0, 3, ',', '.'), '0'), ',');
+        $total_keluar = number_format($data->sum('jumlah') ?? 0, 2, ',', '.');
         // dd($data);
 
         return DataTables::of($data)
@@ -72,7 +71,7 @@ class LaporanController extends Controller
                 return $tgl;
             })
             ->addColumn('jumlah', function ($row) {
-                $jumlah = rtrim(rtrim(number_format($row->jumlah ?? 0, 3, ',', '.'), '0'), ',');
+                $jumlah = number_format($row->jumlah ?? 0, 2, ',', '.');
                 return $jumlah;
             })
             ->rawColumns([
@@ -88,9 +87,10 @@ class LaporanController extends Controller
         // dd($request->start_date, $request->end_date);
         $data = BarangMasukDetail::whereBetween('tanggal_masuk', [$request->start_date, $request->end_date])
             // ->where('id_proyek', $user->id_proyek)
+            ->where('status', 4)
             ->where('id_barang', $request->id_barang)
             ->get();
-        $total_masuk = rtrim(rtrim(number_format($data->sum('jumlah') ?? 0, 3, ',', '.'), '0'), ',');
+        $total_masuk = number_format($data->sum('jumlah') ?? 0, 2, ',', '.');
         // dd($total_masuk);
 
         return DataTables::of($data)
@@ -99,7 +99,7 @@ class LaporanController extends Controller
                 return $tgl;
             })
             ->addColumn('jumlah', function ($row) {
-                $jumlah = rtrim(rtrim(number_format($row->jumlah ?? 0, 3, ',', '.'), '0'), ',');
+                $jumlah = number_format($row->jumlah ?? 0, 2, ',', '.');
                 return $jumlah;
             })
             ->rawColumns([
@@ -114,43 +114,45 @@ class LaporanController extends Controller
     {
         // Periode Lalu
         $masuk_lalu = BarangMasukDetail::where('tanggal_masuk', '<', $request->start_date)
+            ->where('status', 4)
             ->where('id_barang', $request->id_barang)
             ->sum('jumlah');
 
-        $jumlah_masuk_lalu = rtrim(rtrim(number_format($masuk_lalu ?? 0, 3, ',', '.'), '0'), ',');
+        $jumlah_masuk_lalu = number_format($masuk_lalu ?? 0, 2, ',', '.');
 
         $keluar_lalu = BarangKeluarDetail::where('tanggal_keluar', '<', $request->start_date)
             ->where('id_barang', $request->id_barang)
             ->sum('jumlah');
 
-        $jumlah_keluar_lalu = rtrim(rtrim(number_format($keluar_lalu ?? 0, 3, ',', '.'), '0'), ',');
+        $jumlah_keluar_lalu = number_format($keluar_lalu ?? 0, 2, ',', '.');
 
         $total_mentah_lalu = $masuk_lalu - $keluar_lalu;
 
-        $total_lalu = rtrim(rtrim(number_format($total_mentah_lalu ?? 0, 3, ',', '.'), '0'), ',');
+        $total_lalu = number_format($total_mentah_lalu ?? 0, 2, ',', '.');
         // End Periode lalu
 
         // Periode sekarang
         $masuk_sekarang = BarangMasukDetail::whereBetween('tanggal_masuk', [$request->start_date, $request->end_date])
+            ->where('status', 4)
             ->where('id_barang', $request->id_barang)
             ->sum('jumlah');
 
-        $jumlah_masuk_sekarang = rtrim(rtrim(number_format($masuk_sekarang ?? 0, 3, ',', '.'), '0'), ',');
+        $jumlah_masuk_sekarang = number_format($masuk_sekarang ?? 0, 2, ',', '.');
 
         $keluar_sekarang = BarangKeluarDetail::whereBetween('tanggal_keluar', [$request->start_date, $request->end_date])
             ->where('id_barang', $request->id_barang)
             ->sum('jumlah');
 
-        $jumlah_keluar_sekarang = rtrim(rtrim(number_format($keluar_sekarang ?? 0, 3, ',', '.'), '0'), ',');
+        $jumlah_keluar_sekarang = number_format($keluar_sekarang ?? 0, 2, ',', '.');
 
         $total_mentah_sekarang = $masuk_sekarang - $keluar_sekarang;
 
-        $total_sekarang = rtrim(rtrim(number_format($total_mentah_sekarang ?? 0, 3, ',', '.'), '0'), ',');
+        $total_sekarang = number_format($total_mentah_sekarang ?? 0, 2, ',', '.');
         // End Periode sekarang
         // total lalu dan sekarang
-        $qty_mentah = $total_lalu + $total_sekarang;
+        $qty_mentah = $total_mentah_lalu + $total_mentah_sekarang;
         // dd($qty_mentah);
-        $qty = rtrim(rtrim(number_format($qty_mentah ?? 0, 3, ',', '.'), '0'), ',');
+        $qty = number_format($qty_mentah ?? 0, 2, ',', '.');
 
         // end total lalu dan sekarang
 
@@ -168,5 +170,20 @@ class LaporanController extends Controller
                 'qty' => $qty,
             ]
         ]);
+    }
+    public function cut_off_excel($start_date, $end_date, $id_barang, $menu_id)
+    {
+        // dd($start_date, $end_date, $id_barang);
+        $start = Carbon::parse($start_date)->format('d-m-Y');
+        $end = Carbon::parse($end_date)->format('d-m-Y');
+        $barang = Barang::where('id', $id_barang)->first();
+        return view('laporan/cut_off_excel', compact(
+            'start',
+            'end',
+            'start_date',
+            'end_date',
+            'barang',
+            'menu_id'
+        ));
     }
 }

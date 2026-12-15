@@ -558,13 +558,40 @@
             allowClear: true
         });
         $('#jumlah_add').on('input', function() {
-            this.value = this.value.replace(/[^0-9.]/g, '');
+            let value = this.value.replace(/[^0-9.]/g, '');
 
-            // Hanya mengizinkan satu titik desimal
-            let parts = this.value.split('.');
+            // Hanya satu titik desimal
+            let parts = value.split('.');
             if (parts.length > 2) {
-                this.value = parts[0] + '.' + parts.slice(1).join('');
+                value = parts[0] + '.' + parts.slice(1).join('');
             }
+
+            // Maksimal 2 angka di belakang titik
+            parts = value.split('.');
+            if (parts.length === 2) {
+                parts[1] = parts[1].substring(0, 2);
+                value = parts.join('.');
+            }
+
+            this.value = value;
+        });
+        $('#jumlah_update').on('input', function() {
+            let value = this.value.replace(/[^0-9.]/g, '');
+
+            // Hanya satu titik desimal
+            let parts = value.split('.');
+            if (parts.length > 2) {
+                value = parts[0] + '.' + parts.slice(1).join('');
+            }
+
+            // Maksimal 2 angka di belakang titik
+            parts = value.split('.');
+            if (parts.length === 2) {
+                parts[1] = parts[1].substring(0, 2);
+                value = parts.join('.');
+            }
+
+            this.value = value;
         });
 
         $('#id_kategori_add').on('change', function() {

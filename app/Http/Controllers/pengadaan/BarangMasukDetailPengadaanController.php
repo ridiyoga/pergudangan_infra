@@ -73,7 +73,7 @@ class BarangMasukDetailPengadaanController extends Controller
                 return $tgl;
             })
             ->addColumn('jumlah', function ($row) {
-                $jumlah = rtrim(rtrim(number_format($row->jumlah ?? 0, 3, ',', '.'), '0'), ',');
+                $jumlah = number_format($row->jumlah ?? 0, 2, ',', '.');
                 return $jumlah;
             })
             ->addColumn('aksi', function ($row) {
