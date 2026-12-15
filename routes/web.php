@@ -24,6 +24,7 @@ use App\Http\Controllers\MasterLogController;
 use App\Http\Controllers\MasterMenuController;
 use App\Http\Controllers\MasterProyekController;
 use App\Http\Controllers\MasterUserController;
+use App\Http\Controllers\MutasiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -184,6 +185,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/laporan/barang_keluar_detail_dt/{id}', [LaporanController::class, 'barang_keluar_detail_dt'])->name('barang_keluar_detail_dt');
     Route::get('/laporan/barang_masuk_detail_dt/{id}', [LaporanController::class, 'barang_masuk_detail_dt'])->name('barang_masuk_detail_dt');
     Route::get('/laporan/transaksi_lalu/{id}', [LaporanController::class, 'transaksi_lalu'])->name('transaksi_lalu');
+
+    Route::get('/laporan/mutasi/{menu_id}', [MutasiController::class, 'index'])->name('mutasi');
+    Route::get('/laporan/mutasi_dt', [MutasiController::class, 'mutasi_dt'])->name('mutasi_dt');
+
+
 
 
 

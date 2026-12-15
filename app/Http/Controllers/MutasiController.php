@@ -27,29 +27,44 @@ class MutasiController extends Controller
             ->orderBy('nama_menu')
             ->get();
         $kategori = BarangKategori::where('id_proyek', $user->id_proyek)->get();
-        return view('master/barang/index', compact('parent', 'kategori', 'menu_id'));
+        return view('laporan/mutasi', compact('parent', 'kategori', 'menu_id'));
     }
 
-    public function barang_dt()
+    public function mutasi_dt()
     {
         $user = Auth::user();
-        $data = Barang::where('id_proyek', $user->id_proyek)->get();
+        $data = Barang::with('BarangKeluarDetail')
+            ->with('BarangMasukDetail')
+            ->with(['BarangMasukDetail' => function ($query) {
+                $query->where('status', 4);
+            }])
+            ->where('id_proyek', $user->id_proyek)
+            ->get();
 
 
         return DataTables::of($data)
-            ->addColumn('aksi', function ($row) {
-                $action = '
-                            <button class="btn btn-warning m-1" id="btn_update_datatable"
-                                data-id="' . $row->id . '"
-                                data-satuan="' . $row->satuan . '"
-                                data-kode_barang="' . $row->kode_barang . '"
-                                data-nama_barang="' . $row->nama_barang . '"
-                                data-id_kategori="' . $row->id_kategori . '">
-                                 <i class="bi bi-pencil"></i></button>';
-                // $btn = $action . '<button id="btn_delete_datatable" class="btn btn-danger m-1" data-id="' . $row->id . '"><i class="bi bi-trash"></i></button>';
-                return $action;
+            ->addColumn('total_masuk', function ($row) {
+                $total_masuk_mentah =  $row->BarangMasukDetail?->sum('jumlah') ?? 0;
+                $total_masuk = number_format($total_masuk_mentah ?? 0, 2, ',', '.');
+                $row->masuk = $total_masuk_mentah;
+                return $total_masuk;
             })
-            ->rawColumns(['aksi'])
+            ->addColumn('total_keluar', function ($row) {
+                $total_keluar_mentah =  $row->BarangKeluarDetail?->sum('jumlah') ?? 0;
+                $total_keluar = number_format($total_keluar_mentah ?? 0, 2, ',', '.');
+                $row->keluar = $total_keluar_mentah;
+                return $total_keluar;
+            })
+            ->addColumn('total_selisih', function ($row) {
+                $total_selisih_mentah =  $row->masuk - $row->keluar;
+                $total_selisih = number_format($total_selisih_mentah ?? 0, 2, ',', '.');
+                return $total_selisih;
+            })
+            ->rawColumns([
+                'total_masuk',
+                'total_keluar',
+                'total_selisih'
+            ])
             ->make(true);
     }
 }

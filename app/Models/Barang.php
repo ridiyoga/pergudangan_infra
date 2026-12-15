@@ -29,4 +29,13 @@ class Barang extends Model
         'created_at',
         'updated_at',
     ];
+
+    public function BarangKeluarDetail(): HasMany
+    {
+        return $this->hasMany(BarangKeluarDetail::class, 'id_barang', 'id');
+    }
+    public function BarangMasukDetail(): HasMany
+    {
+        return $this->hasMany(BarangMasukDetail::class, 'id_barang', 'id');
+    }
 }
